@@ -1,1 +1,56 @@
 /* Layout för Cases, About och Contact. */
+
+/* Cases
+   Sidan fyller skärmen. Bara bildkolumnen scrollar. */
+
+.cases-page {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.cases-page__heading {
+  position: absolute;
+  top: calc(50% - 7.5px);
+  left: 13.22px;
+  display: flex;
+  justify-content: center;
+  width: 181px;
+  height: 62px;
+  padding-left: 1px;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.carousel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: calc(100% * 5 / 12 + 9px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel:focus-visible {
+  outline-offset: -2px;
+}
+
+.carousel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.case-card__image {
+  width: 221px;
+  height: 276.25px;
+  background-color: var(--color-image-placeholder);
+  object-fit: cover;
+}

@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/pages.css">
+    <script src="js/carousel.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -23,8 +24,29 @@
         </ul>
       </nav>
     </header>
-    <main>
-      <h1 class="text-heading">CASES</h1>
+    <main class="cases-page">
+      <h1 class="cases-page__heading text-heading">CASES</h1>
+
+      <section class="carousel" aria-labelledby="cases-carousel-label" tabindex="0" data-start-scroll="203">
+        <h2 class="visually-hidden" id="cases-carousel-label">Projekt</h2>
+        <ul class="carousel__list">
+          <li class="case-card">
+            <img class="case-card__image" src="assets/images/case-01.jpg" alt="Projektbild 1" width="221" height="276">
+          </li>
+          <li class="case-card">
+            <img class="case-card__image" src="assets/images/case-02.jpg" alt="Projektbild 2" width="221" height="276">
+          </li>
+          <li class="case-card">
+            <img class="case-card__image" src="assets/images/case-03.jpg" alt="Projektbild 3" width="221" height="276">
+          </li>
+          <li class="case-card">
+            <img class="case-card__image" src="assets/images/case-04.jpg" alt="Projektbild 4" width="221" height="276">
+          </li>
+          <li class="case-card">
+            <img class="case-card__image" src="assets/images/case-05.jpg" alt="Projektbild 5" width="221" height="276">
+          </li>
+        </ul>
+      </section>
     </main>
   </body>
 </html>
