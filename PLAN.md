@@ -16,7 +16,7 @@ Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/
 | Innehåll | Platshållare från Figma, byts i ett eget steg |
 | Repo | Lokalt git-repo, en commit per steg. GitHub kan läggas till senare |
 | Contact | E-postadressen centreras exakt på sidan, en medveten avvikelse från Figma |
-| Scroll | Allt innehåll ska synas utan sidscroll. Bara karusellen på Cases scrollar |
+| Scroll | About får scrolla när skärmen är lägre än innehållet. Cases och Contact ryms på skärmen, och på Cases scrollar bara karusellen |
 
 ## Designsystem från Figma
 
@@ -75,7 +75,6 @@ Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare 
 
 ## Öppna punkter
 
-- **Scroll på mobil:** sex CV-kort ryms inte läsbart på en mobilskärm utan scroll. Bestäms i mobildesignen.
 - **Touch:** skärmar utan hover behöver ett eget beteende för case-texten. Bestäms i mobildesignen.
 - **Tangentbord:** hover-läget ska även visas vid fokus, så att Läs mer-länkarna går att nå.
 - **Sociala länkar:** LinkedIn och Instagram är platshållare tills adresserna finns.

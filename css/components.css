@@ -89,15 +89,15 @@
 .cv-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 3dvh, 27px) var(--grid-gap-sm);
+  gap: 48px var(--grid-gap-sm);
 }
 
 .cv-card__period {
-  margin-top: clamp(4px, 0.889dvh, var(--grid-gap-xs));
+  margin-top: var(--grid-gap-xs);
 }
 
 .cv-card__description {
-  margin-top: clamp(8px, 1.778dvh, var(--grid-gap-sm));
+  margin-top: var(--grid-gap-sm);
 }
 
 /* Navigation

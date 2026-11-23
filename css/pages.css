@@ -49,16 +49,13 @@
 }
 
 /* About
-   Sidan är exakt lika hög som skärmen. Avstånden når Figmas värden
-   vid 900 px höjd och krymper automatiskt på lägre skärmar. */
+   Avstånden följer Figma. Sidan scrollar om skärmen är lägre än innehållet. */
 
 .about-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(64px, 148px) auto minmax(16px, 96px) 1fr;
-  height: 100vh;
-  height: 100dvh;
-  padding-bottom: clamp(12px, 1.889dvh, 17px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: 132px;
+  padding-bottom: 33px;
 }
 
 .about-intro,
@@ -67,7 +64,6 @@
 }
 
 .about-intro {
-  grid-row: 2;
   align-items: start;
 }
 
@@ -93,28 +89,13 @@
 }
 
 .about-body {
-  grid-row: 4;
-  grid-template-rows: minmax(0, 296fr) minmax(0, 221fr);
-  row-gap: min(62px, 6.889dvh);
+  grid-template-rows: auto 1fr;
+  row-gap: 62px;
+  align-items: start;
+  margin-top: 96px;
 }
 
-/* Bildytorna mäts så att bilderna begränsas av både kolumn och höjd. */
-.about-body__media {
-  min-width: 0;
-  min-height: 0;
-  container-type: size;
-}
-
-.about-body__media--small {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.about-body__media--large {
-  grid-column: 2;
-  grid-row: 1;
-}
-
+/* Bilderna följer kolumnerna och blir 221 och 237 px breda vid 1440 px. */
 .about-body__image {
   max-width: none;
   height: auto;
@@ -122,14 +103,18 @@
   object-fit: cover;
 }
 
-.about-body__media--small .about-body__image {
-  width: min(calc(100cqw - 0.33px), 100cqh);
+.about-body__image--small {
+  grid-column: 1;
+  grid-row: 2;
+  width: calc(100% - 0.33px);
   margin-left: 0.33px;
   aspect-ratio: 1;
 }
 
-.about-body__media--large .about-body__image {
-  width: min(calc(100cqw + 15.67px), calc(100cqh * 237 / 296));
+.about-body__image--large {
+  grid-column: 2;
+  grid-row: 1;
+  width: calc(100% + 15.67px);
   margin-left: 0.67px;
   aspect-ratio: 237 / 296;
 }
@@ -137,10 +122,9 @@
 .about-cv {
   grid-column: 4 / -1;
   grid-row: 1 / span 2;
-  align-self: start;
 }
 
-/* På smalare skärmar får CV:t fyra kolumner så att det ryms på höjden. */
+/* På smalare skärmar får CV:t fyra kolumner. */
 @media (max-width: 1023px) {
   .about-intro__heading {
     grid-column: 1 / span 2;
@@ -169,26 +153,9 @@
     grid-column: 3 / -1;
   }
 
-  .about-body__media--large .about-body__image {
-    width: min(100cqw, calc(100cqh * 237 / 296));
+  .about-body__image--large {
+    width: 100%;
     margin-left: 0;
-  }
-}
-
-/* Låga eller smala och låga skärmar: texten krymper ett steg så att allt får plats. */
-@media (max-height: 600px), (max-width: 1279px) and (max-height: 760px) {
-  .about-page {
-    --text-heading: 2.5rem;
-    --line-heading: 3.25rem;
-    --text-subheading: 1.25rem;
-    --line-subheading: 1.625rem;
-    --text-link-sm: 1rem;
-    --text-body: 0.875rem;
-    --line-body: 1.125rem;
-  }
-
-  .about-intro__heading {
-    height: auto;
   }
 }
 
