@@ -1,0 +1,79 @@
+# Plan: portfolio i HTML och CSS
+
+Portfolio med tre sidor, byggd i HTML och vanlig CSS, med JavaScript bara där det behövs.
+Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/design/UhbdoY6mVqRC1uVeWqo2iE/angelina-jacklin__portfolio).
+
+## Beslut
+
+| Område | Beslut |
+| --- | --- |
+| Sidor | Cases (`index.html`), About (`about.html`), Contact (`contact.html`) |
+| Startsida | Figmas startsida byggs inte. Cases är start och loggan länkar dit |
+| Mobil | Designas i Figma först. Mobilsteget väntar tills ramarna är klara |
+| Karusell | Vertikal scroll som tar slut vid sista bilden |
+| Hover | Bilden växer, grannarna flyttas undan och text visas bredvid bilden |
+| Läs mer-länkar | Platshållare tills vidare |
+| Innehåll | Platshållare från Figma, byts i ett eget steg |
+| Repo | Lokalt git-repo, en commit per steg. GitHub kan läggas till senare |
+
+## Designsystem från Figma
+
+- **Typsnitt:** Onest Regular.
+- **Textstorlekar:** heading 49 px, subheading 25 px, link-sm 20 px, body 16 px.
+- **Färg:** text `#000000`, bakgrund vit.
+- **Grid:** 12 kolumner, marginal 16 px, gap 16 px.
+- **Desktopram:** 1440 × 900 px.
+
+## Figma-noder
+
+| Del | Desktop | Mobil |
+| --- | --- | --- |
+| Cases | `73:627` | `6:298` (tom) |
+| About | `73:789` | `6:301` (tom) |
+| Contact | `73:1099` | `6:304` (tom) |
+| Navigation | `32:88` | `32:87`, öppen `32:135` |
+| Case-kort | `73:354`, hover `73:356` | saknas |
+| Karusell | `73:417` | saknas |
+| CV-grid | `73:998` | saknas |
+
+## Filstruktur
+
+```text
+index.html
+about.html
+contact.html
+css/
+  tokens.css      variabler från Figma
+  base.css        reset, typografi, grid
+  components.css  navigation, länkar, kort
+  pages.css       sidspecifik layout
+js/
+  nav.js          mobilmeny
+assets/
+  fonts/
+  images/
+  icons/
+```
+
+## Steg
+
+Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare när du har godkänt steget.
+
+- [x] **0. Plan och repo.** Frågor besvarade, plan skriven, repo skapat.
+- [ ] **1. Grund.** Filstruktur, tokens, reset, typsnitt, grid samt export av bilder och ikoner.
+- [ ] **2. Navigation.** Desktop och länkstatus, delad på alla tre sidor.
+- [ ] **3. Cases: layout.** Fast rubrik och vertikalt scrollbar bildkolumn.
+- [ ] **4. Cases: hover.** Växande bild, text bredvid och animation enligt prototypen.
+- [ ] **5. About.** Rubrik, namn, intro, bilder och CV-grid.
+- [ ] **6. Contact.** Namn, bild, sociala ikoner och kontaktuppgifter.
+- [ ] **7. Mellanstorlekar.** Layouten håller mellan mobil och 1440 px samt på större skärmar.
+- [ ] **8. Mobil.** *Väntar på mobildesign.* Mobilmeny och de tre sidorna enligt Figma.
+- [ ] **9. Riktigt innehåll.** Texter, CV, bilder, alt-texter och länkar.
+- [ ] **10. Slutkontroll.** Jämförelse mot Figma, tangentbord, tillgänglighet, reducerad rörelse, webbläsare och prestanda.
+
+## Öppna punkter
+
+- **Touch:** skärmar utan hover behöver ett eget beteende för case-texten. Bestäms i mobildesignen.
+- **Tangentbord:** hover-läget ska även visas vid fokus, så att Läs mer-länkarna går att nå.
+- **Contact:** e-postadressen ligger cirka 30 px till vänster om sidans mitt i Figma. Bekräfta om det är avsiktligt i steg 6.
+- **Kontaktuppgifter:** bekräfta att telefonnummer och e-post ska vara synliga innan sidan publiceras.
