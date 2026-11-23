@@ -1,1 +1,52 @@
 /* Delade komponenter: navigation, länkar och kort. */
+
+/* Länk */
+
+.link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+  }
+}
+
+/* Navigation
+   Ligger ovanpå sidan som i Figma. Bara länkarna fångar musen,
+   så att karusellen på Cases går att använda under navigationen. */
+
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  pointer-events: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--grid-margin);
+}
+
+.site-nav a {
+  display: block;
+  pointer-events: auto;
+}
+
+.site-nav__links {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--grid-gap-sm);
+  width: 248px;
+  white-space: nowrap;
+}

@@ -60,7 +60,7 @@ Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare 
 
 - [x] **0. Plan och repo.** Frågor besvarade, plan skriven, repo skapat.
 - [x] **1. Grund.** Filstruktur, tokens, reset, typsnitt, grid samt export av bilder och ikoner.
-- [ ] **2. Navigation.** Desktop och länkstatus, delad på alla tre sidor.
+- [x] **2. Navigation.** Desktop och länkstatus, delad på alla tre sidor.
 - [ ] **3. Cases: layout.** Fast rubrik och vertikalt scrollbar bildkolumn.
 - [ ] **4. Cases: hover.** Växande bild, text bredvid och animation enligt prototypen.
 - [ ] **5. About.** Rubrik, namn, intro, bilder och CV-grid.
