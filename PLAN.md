@@ -67,7 +67,7 @@ Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare 
 - [x] **4. Cases: hover.** Växande bild, text bredvid och en mjuk övergång på 250 ms. Figma-prototypen byter läge direkt, vilket går att få genom att sätta `--card-transition` till `0ms`.
 - [x] **5. About.** Rubrik, namn, intro, bilder och CV-grid.
 - [x] **6. Contact.** Namn, bild, sociala ikoner och kontaktuppgifter.
-- [ ] **7. Mellanstorlekar.** Layouten håller mellan mobil och 1440 px samt på större skärmar.
+- [x] **7. Mellanstorlekar.** Layouten håller från 768 till 2560 px. Figma saknar design för dessa bredder, så anpassningarna utgår från 1440 px-layouten.
 - [ ] **8. Mobil.** *Väntar på mobildesign.* Mobilmeny och de tre sidorna enligt Figma.
 - [ ] **9. Riktigt innehåll.** Texter, CV, bilder, alt-texter och länkar.
 - [ ] **10. Slutkontroll.** Jämförelse mot Figma, tangentbord, tillgänglighet, reducerad rörelse, webbläsare och prestanda.

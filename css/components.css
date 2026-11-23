@@ -54,7 +54,7 @@
   flex: none;
   flex-direction: column;
   justify-content: center;
-  width: 464.845px;
+  width: min(464.845px, calc(100cqw - 304px));
   height: var(--card-image-height);
   padding-left: 32px;
   opacity: var(--card-text-opacity);
@@ -98,6 +98,12 @@
 
 .cv-card__description {
   margin-top: var(--grid-gap-sm);
+}
+
+@media (max-width: 899px) {
+  .cv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Navigation

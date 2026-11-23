@@ -28,7 +28,9 @@
   top: 0;
   right: 0;
   bottom: 0;
-  left: calc(100% * 5 / 12 + 9px);
+  /* Figmas position, men flyttas vänster när hover-texten behöver plats. */
+  left: max(210px, min(calc(100% * 5 / 12 + 9px), calc(100% - 769px)));
+  container-type: inline-size;
   overflow-x: hidden;
   overflow-y: auto;
   overflow-anchor: none;
@@ -87,35 +89,68 @@
 }
 
 .about-body {
+  grid-template-rows: auto 1fr;
+  row-gap: 62px;
   align-items: start;
   margin-top: 96px;
 }
 
+/* Bilderna följer kolumnerna och blir 221 och 237 px breda vid 1440 px. */
 .about-body__image {
-  grid-row: 1;
   max-width: none;
+  height: auto;
   background-color: var(--color-image-placeholder);
   object-fit: cover;
 }
 
 .about-body__image--small {
   grid-column: 1;
-  width: 221px;
-  height: 221px;
-  margin-top: 358px;
+  grid-row: 2;
+  width: calc(100% - 0.33px);
   margin-left: 0.33px;
+  aspect-ratio: 1;
 }
 
 .about-body__image--large {
   grid-column: 2;
-  width: 237px;
-  height: 296px;
+  grid-row: 1;
+  width: calc(100% + 15.67px);
   margin-left: 0.67px;
+  aspect-ratio: 237 / 296;
 }
 
 .about-cv {
   grid-column: 4 / -1;
-  grid-row: 1;
+  grid-row: 1 / span 2;
+}
+
+/* Namn och intro staplas i samma kolumn som CV:t när raden blir för trång. */
+@media (max-width: 1023px) {
+  .about-intro__heading {
+    grid-column: 1 / span 3;
+    grid-row: 1 / span 3;
+    padding-left: 0;
+    text-align: left;
+  }
+
+  .about-intro__first-name,
+  .about-intro__last-name,
+  .about-intro__text {
+    grid-column: 4 / -1;
+  }
+
+  .about-intro__first-name {
+    grid-row: 1;
+  }
+
+  .about-intro__last-name {
+    grid-row: 2;
+  }
+
+  .about-intro__text {
+    grid-row: 3;
+    margin-top: var(--grid-gap-sm);
+  }
 }
 
 /* Contact
@@ -125,8 +160,8 @@
   position: relative;
   display: grid;
   align-items: center;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: max(100vh, 560px);
+  min-height: max(100dvh, 560px);
   padding-inline: var(--grid-margin);
 }
 
@@ -155,9 +190,11 @@
 .contact-page__image {
   grid-area: 1 / 1;
   justify-self: center;
-  width: 254px;
-  height: 254px;
+  /* Krymper först när bilden annars skulle nå namnen. */
+  width: min(254px, calc(100% - 520px));
+  height: auto;
   margin-bottom: 10px;
+  aspect-ratio: 1;
   background-color: var(--color-image-placeholder);
   object-fit: cover;
 }
