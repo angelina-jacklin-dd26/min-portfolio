@@ -50,7 +50,6 @@ css/
 js/
   nav.js          mobilmeny
 assets/
-  fonts/
   images/
   icons/
 ```
@@ -60,7 +59,7 @@ assets/
 Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare när du har godkänt steget.
 
 - [x] **0. Plan och repo.** Frågor besvarade, plan skriven, repo skapat.
-- [ ] **1. Grund.** Filstruktur, tokens, reset, typsnitt, grid samt export av bilder och ikoner.
+- [x] **1. Grund.** Filstruktur, tokens, reset, typsnitt, grid samt export av bilder och ikoner.
 - [ ] **2. Navigation.** Desktop och länkstatus, delad på alla tre sidor.
 - [ ] **3. Cases: layout.** Fast rubrik och vertikalt scrollbar bildkolumn.
 - [ ] **4. Cases: hover.** Växande bild, text bredvid och animation enligt prototypen.
@@ -76,4 +75,5 @@ Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare 
 - **Touch:** skärmar utan hover behöver ett eget beteende för case-texten. Bestäms i mobildesignen.
 - **Tangentbord:** hover-läget ska även visas vid fokus, så att Läs mer-länkarna går att nå.
 - **Contact:** e-postadressen ligger cirka 30 px till vänster om sidans mitt i Figma. Bekräfta om det är avsiktligt i steg 6.
+- **Typsnitt:** Onest laddas från Google Fonts. Överväg att lägga det lokalt i steg 10, eftersom besökares IP-adress annars skickas till Google.
 - **Kontaktuppgifter:** bekräfta att telefonnummer och e-post ska vara synliga innan sidan publiceras.

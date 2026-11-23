@@ -1,0 +1,25 @@
+/* Designvariabler från Figma. Ändra värden här, inte i komponenterna. */
+
+:root {
+  /* Färg */
+  --color-text: #000000;
+  --color-background: #ffffff;
+  --color-image-placeholder: #afafaf;
+
+  /* Typsnitt */
+  --font-family: "Onest", system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+
+  /* Textstorlekar: 49, 25, 20 och 16 px */
+  --text-heading: 3.0625rem;
+  --text-subheading: 1.5625rem;
+  --text-link-sm: 1.25rem;
+  --text-body: 1rem;
+
+  /* Grid */
+  --grid-columns: 12;
+  --grid-margin: 16px;
+  --grid-gap-sm: 16px;
+  --grid-gap-xs: 8px;
+}
