@@ -16,6 +16,74 @@
   }
 }
 
+/* Case-kort
+   Bara bilden startar hover. Textytan tar över när kortet är öppet,
+   så att muspekaren kan flyttas från bilden till Läs mer-länken. */
+
+.case-card {
+  --card-image-width: 221px;
+  --card-image-height: 276.25px;
+  --card-text-opacity: 0;
+  --card-text-events: none;
+
+  display: flex;
+  pointer-events: none;
+}
+
+.case-card:is(:hover, :has(:focus-visible)) {
+  --card-image-width: 288px;
+  --card-image-height: 360px;
+  --card-text-opacity: 1;
+  --card-text-events: auto;
+}
+
+.case-card__image {
+  flex: none;
+  width: var(--card-image-width);
+  height: var(--card-image-height);
+  background-color: var(--color-image-placeholder);
+  object-fit: cover;
+  pointer-events: auto;
+  transition:
+    width var(--card-transition),
+    height var(--card-transition);
+}
+
+.case-card__text {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  width: 464.845px;
+  height: var(--card-image-height);
+  padding-left: 32px;
+  opacity: var(--card-text-opacity);
+  pointer-events: var(--card-text-events);
+  transition:
+    height var(--card-transition),
+    opacity var(--card-transition);
+}
+
+.case-card__description {
+  margin-top: 12px;
+}
+
+.case-card__link {
+  display: block;
+  width: fit-content;
+  margin-top: 32px;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-card__image,
+  .case-card__text {
+    transition: none;
+  }
+}
+
 /* Navigation
    Ligger ovanpå sidan som i Figma. Bara länkarna fångar musen,
    så att karusellen på Cases går att använda under navigationen. */

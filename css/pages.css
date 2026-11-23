@@ -31,6 +31,7 @@
   left: calc(100% * 5 / 12 + 9px);
   overflow-x: hidden;
   overflow-y: auto;
+  overflow-anchor: none;
   scrollbar-width: none;
 }
 
@@ -38,19 +39,9 @@
   display: none;
 }
 
-.carousel:focus-visible {
-  outline-offset: -2px;
-}
-
 .carousel__list {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 24px;
-}
-
-.case-card__image {
-  width: 221px;
-  height: 276.25px;
-  background-color: var(--color-image-placeholder);
-  object-fit: cover;
 }

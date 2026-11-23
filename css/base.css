@@ -24,7 +24,7 @@ body {
   font-family: var(--font-family);
   font-size: var(--text-body);
   font-weight: var(--font-weight-regular);
-  line-height: normal;
+  line-height: var(--line-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -63,13 +63,13 @@ button {
 .text-heading {
   font-size: var(--text-heading);
   font-weight: var(--font-weight-regular);
-  line-height: normal;
+  line-height: var(--line-heading);
 }
 
 .text-subheading {
   font-size: var(--text-subheading);
   font-weight: var(--font-weight-regular);
-  line-height: normal;
+  line-height: var(--line-subheading);
 }
 
 .text-title {
@@ -82,13 +82,13 @@ button {
 .text-body {
   font-size: var(--text-body);
   font-weight: var(--font-weight-regular);
-  line-height: normal;
+  line-height: var(--line-body);
 }
 
 .text-body-medium {
   font-size: var(--text-body);
   font-weight: var(--font-weight-medium);
-  line-height: normal;
+  line-height: var(--line-body);
 }
 
 /* Grid */

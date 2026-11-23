@@ -63,7 +63,7 @@ Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare 
 - [x] **1. Grund.** Filstruktur, tokens, reset, typsnitt, grid samt export av bilder och ikoner.
 - [x] **2. Navigation.** Desktop och länkstatus, delad på alla tre sidor.
 - [x] **3. Cases: layout.** Fast rubrik och vertikalt scrollbar bildkolumn.
-- [ ] **4. Cases: hover.** Växande bild, text bredvid och animation enligt prototypen.
+- [x] **4. Cases: hover.** Växande bild, text bredvid och en mjuk övergång på 250 ms. Figma-prototypen byter läge direkt, vilket går att få genom att sätta `--card-transition` till `0ms`.
 - [ ] **5. About.** Rubrik, namn, intro, bilder och CV-grid.
 - [ ] **6. Contact.** Namn, bild, sociala ikoner och kontaktuppgifter.
 - [ ] **7. Mellanstorlekar.** Layouten håller mellan mobil och 1440 px samt på större skärmar.

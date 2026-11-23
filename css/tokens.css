@@ -17,6 +17,14 @@
   --text-link-sm: 1.25rem;
   --text-body: 1rem;
 
+  /* Radhöjder som Figma räknar fram: 62, 32 och 20 px */
+  --line-heading: 3.875rem;
+  --line-subheading: 2rem;
+  --line-body: 1.25rem;
+
+  /* Rörelse. Sätt till 0ms för direkt byte som i Figma-prototypen. */
+  --card-transition: 250ms ease;
+
   /* Grid */
   --grid-columns: 12;
   --grid-margin: 16px;
