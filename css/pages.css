@@ -45,3 +45,75 @@
   align-items: flex-start;
   gap: 24px;
 }
+
+/* About
+   Intro och innehåll delar samma grid med 6 kolumner. */
+
+.about-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: 148px;
+  padding-bottom: 17px;
+}
+
+.about-intro,
+.about-body {
+  --grid-columns: 6;
+}
+
+.about-intro {
+  align-items: start;
+}
+
+/* Rubriken är 62 px men raden är 60 px i Figma. */
+.about-intro__heading {
+  grid-column: 1;
+  height: 60px;
+  padding-left: 0.66px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.about-intro__first-name {
+  grid-column: 3;
+}
+
+.about-intro__last-name {
+  grid-column: 4;
+}
+
+.about-intro__text {
+  grid-column: 5 / span 2;
+}
+
+.about-body {
+  align-items: start;
+  margin-top: 96px;
+}
+
+.about-body__image {
+  grid-row: 1;
+  max-width: none;
+  background-color: var(--color-image-placeholder);
+  object-fit: cover;
+}
+
+.about-body__image--small {
+  grid-column: 1;
+  width: 221px;
+  height: 221px;
+  margin-top: 358px;
+  margin-left: 0.33px;
+}
+
+.about-body__image--large {
+  grid-column: 2;
+  width: 237px;
+  height: 296px;
+  margin-left: 0.67px;
+}
+
+.about-cv {
+  grid-column: 4 / -1;
+  grid-row: 1;
+}
