@@ -117,3 +117,73 @@
   grid-column: 4 / -1;
   grid-row: 1;
 }
+
+/* Contact
+   Namn och bild delar samma gridcell och centreras på höjden. */
+
+.contact-page {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-inline: var(--grid-margin);
+}
+
+.contact-page__name {
+  display: flex;
+  grid-area: 1 / 1;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.contact-page__first-name,
+.contact-page__last-name {
+  display: flex;
+  justify-content: center;
+}
+
+.contact-page__first-name {
+  width: 244px;
+}
+
+.contact-page__last-name {
+  width: 194px;
+}
+
+/* Bilden ligger 5 px över namnens mittlinje i Figma. */
+.contact-page__image {
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: 254px;
+  height: 254px;
+  margin-bottom: 10px;
+  background-color: var(--color-image-placeholder);
+  object-fit: cover;
+}
+
+/* Lika breda sidokolumner håller e-postadressen exakt i mitten. */
+.contact-details {
+  position: absolute;
+  right: 0;
+  bottom: 64px;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  padding-inline: var(--grid-margin);
+  font-style: normal;
+}
+
+.contact-details__social {
+  display: flex;
+  gap: var(--grid-gap-sm);
+}
+
+.contact-details__social a {
+  display: block;
+}
+
+.contact-details__phone {
+  justify-self: end;
+}

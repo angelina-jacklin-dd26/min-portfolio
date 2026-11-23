@@ -15,6 +15,7 @@ Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/
 | Läs mer-länkar | Platshållare tills vidare |
 | Innehåll | Platshållare från Figma, byts i ett eget steg |
 | Repo | Lokalt git-repo, en commit per steg. GitHub kan läggas till senare |
+| Contact | E-postadressen centreras exakt på sidan, en medveten avvikelse från Figma |
 
 ## Designsystem från Figma
 
@@ -65,7 +66,7 @@ Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare 
 - [x] **3. Cases: layout.** Fast rubrik och vertikalt scrollbar bildkolumn.
 - [x] **4. Cases: hover.** Växande bild, text bredvid och en mjuk övergång på 250 ms. Figma-prototypen byter läge direkt, vilket går att få genom att sätta `--card-transition` till `0ms`.
 - [x] **5. About.** Rubrik, namn, intro, bilder och CV-grid.
-- [ ] **6. Contact.** Namn, bild, sociala ikoner och kontaktuppgifter.
+- [x] **6. Contact.** Namn, bild, sociala ikoner och kontaktuppgifter.
 - [ ] **7. Mellanstorlekar.** Layouten håller mellan mobil och 1440 px samt på större skärmar.
 - [ ] **8. Mobil.** *Väntar på mobildesign.* Mobilmeny och de tre sidorna enligt Figma.
 - [ ] **9. Riktigt innehåll.** Texter, CV, bilder, alt-texter och länkar.
@@ -75,6 +76,6 @@ Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare 
 
 - **Touch:** skärmar utan hover behöver ett eget beteende för case-texten. Bestäms i mobildesignen.
 - **Tangentbord:** hover-läget ska även visas vid fokus, så att Läs mer-länkarna går att nå.
-- **Contact:** e-postadressen ligger cirka 30 px till vänster om sidans mitt i Figma. Bekräfta om det är avsiktligt i steg 6.
+- **Sociala länkar:** LinkedIn och Instagram är platshållare tills adresserna finns.
 - **Typsnitt:** Onest laddas från Google Fonts. Överväg att lägga det lokalt i steg 10, eftersom besökares IP-adress annars skickas till Google.
 - **Kontaktuppgifter:** bekräfta att telefonnummer och e-post ska vara synliga innan sidan publiceras.
