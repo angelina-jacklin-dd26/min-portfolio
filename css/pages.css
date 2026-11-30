@@ -39,6 +39,15 @@
   background: linear-gradient(to top, var(--color-background), var(--color-background-transparent));
 }
 
+/* Contact me i nedre högra hörnet, ovanför toningen och karusellen. */
+.cases-page .cases-page__contact {
+  position: absolute;
+  right: var(--grid-margin);
+  bottom: 24px;
+  z-index: 2;
+  margin: 0;
+}
+
 .cases-page__heading {
   position: absolute;
   top: 50%;
