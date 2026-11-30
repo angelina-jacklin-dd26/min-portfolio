@@ -3,6 +3,7 @@
 :root {
   /* Färg */
   --color-text: #000000;
+  --color-text-tertiary: #989898;
   --color-background: #ffffff;
   --color-background-transparent: rgb(255 255 255 / 0);
   --color-image-placeholder: #afafaf;

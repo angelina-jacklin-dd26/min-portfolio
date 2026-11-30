@@ -228,12 +228,16 @@
   object-fit: cover;
 }
 
-/* Lika breda sidokolumner håller e-postadressen exakt i mitten. */
-.contact-details {
+.contact-page .contact-details {
   position: absolute;
   right: 0;
   bottom: min(64px, 7.12dvh);
   left: 0;
+}
+
+/* Kontaktraden används på Contact och projektsidorna.
+   Lika breda sidokolumner håller e-postadressen exakt i mitten. */
+.contact-details {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -252,4 +256,130 @@
 
 .contact-details__phone {
   justify-self: end;
+}
+
+/* Projektsida
+   Allt följer 12-kolumnsgriddet. Bilderna behåller sina proportioner. */
+
+.project-page {
+  padding-top: 148px;
+  padding-bottom: 48px;
+}
+
+.project-intro {
+  --grid-columns: 6;
+
+  align-items: start;
+}
+
+.project-intro__title {
+  grid-column: 1;
+  white-space: nowrap;
+}
+
+.project-intro__text--first {
+  grid-column: 3 / span 2;
+}
+
+.project-intro__text--second {
+  grid-column: 5 / span 2;
+}
+
+.project-overview {
+  align-items: center;
+  margin-top: 126px;
+}
+
+.project-facts {
+  grid-column: 1 / span 5;
+}
+
+.project-facts__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--grid-gap-sm);
+  padding-block: 24px;
+  border-bottom: 1px solid var(--color-text-tertiary);
+  line-height: 15px;
+}
+
+.project-facts__row:first-child {
+  border-top: 1px solid var(--color-text-tertiary);
+}
+
+.project-facts__row:last-child {
+  border-bottom: 0;
+}
+
+.project-facts__label {
+  font-weight: var(--font-weight-medium);
+}
+
+.project-facts__value {
+  text-align: right;
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--color-image-placeholder);
+  object-fit: cover;
+}
+
+.project-image--top {
+  grid-column: 7 / -1;
+  aspect-ratio: 16 / 9;
+  /* Visar samma utsnitt som Figma. */
+  object-position: 50% 74.56%;
+}
+
+.project-image--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  /* Bilden är vänd upp och ner i Figma. */
+  transform: rotate(180deg);
+}
+
+.project-image--half {
+  grid-column: span 6;
+  aspect-ratio: 4 / 5;
+}
+
+.project-gallery {
+  row-gap: var(--grid-gap-sm);
+  margin-top: var(--grid-gap-sm);
+}
+
+.project-divider {
+  height: 0;
+  margin: 48px var(--grid-margin) 0;
+  border: 0;
+  border-top: 1px solid var(--color-text-tertiary);
+}
+
+.more-link {
+  display: flex;
+  align-items: center;
+  gap: var(--grid-gap-sm);
+  width: fit-content;
+  margin: 24px var(--grid-margin) 0;
+}
+
+@media (hover: hover) {
+  .more-link:hover .more-link__text {
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+  }
+}
+
+.more-link:focus-visible .more-link__text {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+.project-page .contact-details {
+  margin-top: 159px;
 }

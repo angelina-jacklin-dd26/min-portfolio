@@ -17,6 +17,7 @@ Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/
 | Repo | Lokalt git-repo, en commit per steg. GitHub kan läggas till senare |
 | Contact | E-postadressen centreras exakt på sidan, en medveten avvikelse från Figma |
 | Cases-kort | Spänner två gridkolumner från kolumn 6, alltid 4:5. Hover-bilden är 288×360 px vid 1440 px och skalar i samma proportion |
+| Projektsidor | En sida per projekt i `projects/`. Övre bilden följer griddet i 16:9, faktaraderna är 64 px och e-postadressen centreras exakt |
 | Toningar | 121 px höga, fasta i karusellens över- och underkant och lika breda som hela karusellen |
 | Scroll | About får scrolla när skärmen är lägre än innehållet. Cases och Contact ryms på skärmen, och på Cases scrollar bara karusellen |
 
