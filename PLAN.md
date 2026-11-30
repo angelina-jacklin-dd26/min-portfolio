@@ -1,25 +1,26 @@
 # Plan: portfolio i HTML och CSS
 
-Portfolio med tre sidor, byggd i HTML och vanlig CSS, med JavaScript bara där det behövs.
+Portfolio med Cases, About och fem projektsidor, byggd i HTML och vanlig CSS, med JavaScript bara där det behövs.
 Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/design/UhbdoY6mVqRC1uVeWqo2iE/angelina-jacklin__portfolio).
 
 ## Beslut
 
 | Område | Beslut |
 | --- | --- |
-| Sidor | Cases (`index.html`), About (`about.html`), Contact (`contact.html`) |
+| Sidor | Cases (`index.html`), About och kontakt (`about.html`) samt projektsidor i `projects/`. ABOUT och CONTACT i menyn leder båda till `about.html` |
 | Startsida | Figmas startsida byggs inte. Cases är start och loggan länkar dit |
 | Mobil | Designas i Figma först. Mobilsteget väntar tills ramarna är klara |
 | Karusell | Vertikal scroll som tar slut vid sista bilden |
 | Hover | Bilden växer, grannarna flyttas undan och text visas bredvid bilden |
-| Läs mer-länkar | Platshållare tills vidare |
+| Läs mer-länkar | Leder till var sin projektsida |
 | Innehåll | Platshållare från Figma, byts i ett eget steg |
 | Repo | Lokalt git-repo, en commit per steg. GitHub kan läggas till senare |
-| Contact | E-postadressen centreras exakt på sidan, en medveten avvikelse från Figma |
+| Kontaktrad | E-postadressen centreras exakt, en medveten avvikelse från Figma |
+| About | Bilden i mitten spänner kolumn 6–7 och är kvadratisk. Sidan scrollar bara på skärmar lägre än 690 px |
 | Cases-kort | Spänner två gridkolumner från kolumn 6, alltid 4:5. Hover-bilden är 288×360 px vid 1440 px och skalar i samma proportion |
 | Projektsidor | En sida per projekt i `projects/`. Övre bilden följer griddet i 16:9, faktaraderna är 64 px och e-postadressen centreras exakt |
 | Toningar | 121 px höga, fasta i karusellens över- och underkant och lika breda som hela karusellen |
-| Scroll | About får scrolla när skärmen är lägre än innehållet. Cases och Contact ryms på skärmen, och på Cases scrollar bara karusellen |
+| Scroll | Cases ryms alltid på skärmen och bara karusellen scrollar. Projektsidorna scrollar |
 
 ## Designsystem från Figma
 

@@ -1,4 +1,4 @@
-/* Layout för Cases, About och Contact. */
+/* Layout för Cases, About och projektsidorna. */
 
 /* Cases
    Sidan fyller skärmen. Bara bildkolumnen scrollar.
@@ -72,170 +72,92 @@
 }
 
 /* About
-   Avstånden följer Figma. Sidan scrollar om skärmen är lägre än innehållet. */
+   Intro upptill, namn och bild centrerade på höjden och kontaktraden nertill.
+   Sidan har en minsta höjd så att delarna aldrig krockar på låga skärmar. */
 
-.about-page {
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding-top: 132px;
-  padding-bottom: 33px;
+.profile-page {
+  position: relative;
+  min-height: max(100vh, 690px);
+  min-height: max(100dvh, 690px);
+  padding-top: 148px;
 }
 
-.about-intro,
-.about-body {
+.profile-intro {
   --grid-columns: 6;
-}
 
-.about-intro {
   align-items: start;
 }
 
-/* Rubriken är 62 px men raden är 60 px i Figma. */
-.about-intro__heading {
+.profile-intro__title {
   grid-column: 1;
-  height: 60px;
-  padding-left: 0.66px;
-  text-align: center;
   white-space: nowrap;
 }
 
-.about-intro__first-name {
-  grid-column: 3;
+.profile-intro__text--first {
+  grid-column: 3 / span 2;
 }
 
-.about-intro__last-name {
-  grid-column: 4;
-}
-
-.about-intro__text {
+.profile-intro__text--second {
   grid-column: 5 / span 2;
 }
 
-.about-body {
-  grid-template-rows: auto 1fr;
-  row-gap: 62px;
-  align-items: start;
-  margin-top: 96px;
-}
-
-/* Bilderna följer kolumnerna och blir 221 och 237 px breda vid 1440 px. */
-.about-body__image {
-  max-width: none;
-  height: auto;
-  background-color: var(--color-image-placeholder);
-  object-fit: cover;
-}
-
-.about-body__image--small {
-  grid-column: 1;
-  grid-row: 2;
-  width: calc(100% - 0.33px);
-  margin-left: 0.33px;
-  aspect-ratio: 1;
-}
-
-.about-body__image--large {
-  grid-column: 2;
-  grid-row: 1;
-  width: calc(100% + 15.67px);
-  margin-left: 0.67px;
-  aspect-ratio: 237 / 296;
-}
-
-.about-cv {
-  grid-column: 4 / -1;
-  grid-row: 1 / span 2;
-}
-
-/* På smalare skärmar får CV:t fyra kolumner. */
-@media (max-width: 1023px) {
-  .about-intro__heading {
-    grid-column: 1 / span 2;
-    grid-row: 1 / span 2;
-    padding-left: 0;
-    text-align: left;
-  }
-
-  .about-intro__first-name {
-    grid-column: 3 / span 2;
-    grid-row: 1;
-  }
-
-  .about-intro__last-name {
-    grid-column: 5 / span 2;
-    grid-row: 1;
-  }
-
-  .about-intro__text {
-    grid-column: 3 / -1;
-    grid-row: 2;
-    margin-top: var(--grid-gap-xs);
-  }
-
-  .about-cv {
-    grid-column: 3 / -1;
-  }
-
-  .about-body__image--large {
-    width: 100%;
-    margin-left: 0;
-  }
-}
-
-/* Contact
-   Namn och bild delar samma gridcell och centreras på höjden. */
-
-.contact-page {
-  position: relative;
-  display: grid;
-  align-items: center;
-  height: 100vh;
-  height: 100dvh;
-  padding-inline: var(--grid-margin);
-}
-
-.contact-page__name {
+.profile-hero {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
   display: flex;
-  grid-area: 1 / 1;
+  align-items: center;
   justify-content: space-between;
+  padding-inline: var(--grid-margin);
   white-space: nowrap;
+  transform: translateY(-50%);
 }
 
-.contact-page__first-name,
-.contact-page__last-name {
+.profile-hero__first-name,
+.profile-hero__last-name {
   display: flex;
   justify-content: center;
 }
 
-.contact-page__first-name {
+.profile-hero__first-name {
   width: 244px;
 }
 
-.contact-page__last-name {
+.profile-hero__last-name {
   width: 194px;
 }
 
-/* Bilden ligger 5 px över namnens mittlinje i Figma. */
-.contact-page__image {
-  grid-area: 1 / 1;
-  justify-self: center;
-  /* Krymper först när bilden annars skulle nå namnen eller kontaktraden. */
-  width: min(254px, calc(100% - 520px), calc(100dvh - 190px));
-  height: auto;
-  margin-bottom: 10px;
+/* Kvadratisk bild över kolumn 6–7, exakt i mitten av sidan. */
+.profile-hero__media {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc((100% - 2 * var(--grid-margin) - 11 * var(--grid-gap-sm)) / 6 + var(--grid-gap-sm));
   aspect-ratio: 1;
+  overflow: hidden;
   background-color: var(--color-image-placeholder);
-  object-fit: cover;
+  transform: translate(-50%, -50%);
 }
 
-.contact-page .contact-details {
+/* Samma utsnitt som i Figma. */
+.profile-hero__image {
+  position: absolute;
+  top: -74.92%;
+  left: -47.89%;
+  width: 164.53%;
+  max-width: none;
+  height: 205.67%;
+}
+
+.profile-page .contact-details {
   position: absolute;
   right: 0;
-  bottom: min(64px, 7.12dvh);
+  bottom: 48px;
   left: 0;
 }
 
-/* Kontaktraden används på Contact och projektsidorna.
+/* Kontaktraden används på About och projektsidorna.
    Lika breda sidokolumner håller e-postadressen exakt i mitten. */
 .contact-details {
   display: grid;

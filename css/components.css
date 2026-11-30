@@ -105,22 +105,6 @@
   }
 }
 
-/* CV-kort */
-
-.cv-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px var(--grid-gap-sm);
-}
-
-.cv-card__period {
-  margin-top: var(--grid-gap-xs);
-}
-
-.cv-card__description {
-  margin-top: var(--grid-gap-sm);
-}
-
 /* Navigation
    Ligger ovanpå sidan som i Figma. Bara länkarna fångar musen,
    så att karusellen på Cases går att använda under navigationen. */
