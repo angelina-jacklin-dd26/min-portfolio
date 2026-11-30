@@ -475,7 +475,8 @@
     grid-template-columns: var(--edge) 1fr 1fr var(--edge);
     column-gap: var(--grid-gap-xs);
     align-items: start;
-    padding-top: 132px;
+    /* Rubriken börjar 100 px från toppen, 48 px under menyn. */
+    padding-top: 100px;
     padding-bottom: var(--grid-margin);
   }
 
