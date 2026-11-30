@@ -102,7 +102,11 @@
 }
 
 .profile-hero {
+  /* Bilden spänner kolumn 6–7. 100cqw är radens innerbredd, alltså sidan minus marginalerna. */
+  --profile-image-size: calc((100cqw - 11 * var(--grid-gap-sm)) / 6 + var(--grid-gap-sm));
+
   position: absolute;
+  container-type: inline-size;
   top: 50%;
   right: 0;
   left: 0;
@@ -133,7 +137,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: calc((100% - 2 * var(--grid-margin) - 11 * var(--grid-gap-sm)) / 6 + var(--grid-gap-sm));
+  width: var(--profile-image-size);
   aspect-ratio: 1;
   overflow: hidden;
   background-color: var(--color-image-placeholder);
@@ -148,6 +152,15 @@
   width: 164.53%;
   max-width: none;
   height: 205.67%;
+}
+
+/* 32 px under bilden. Text och pil centreras exakt, utan Figmas vänstermarginal. */
+.profile-hero .profile-hero__contact {
+  position: absolute;
+  top: calc(50% + var(--profile-image-size) / 2 + 32px);
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
 }
 
 .profile-page .contact-details {
