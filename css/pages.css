@@ -582,6 +582,11 @@
     width: auto;
   }
 
+  /* JACKLIN ligger 38 px under ANGELINA i mobilramarna. */
+  .profile-page .profile-hero__last-name {
+    margin-top: -8px;
+  }
+
   /* 125 px vid 375 px, i samma proportion på andra bredder. */
   .profile-page .profile-hero__media {
     position: relative;
@@ -589,7 +594,7 @@
     left: auto;
     order: 1;
     width: calc(100vw * 125 / 375);
-    margin-top: 26px;
+    margin-top: 34px;
     transform: none;
   }
 
