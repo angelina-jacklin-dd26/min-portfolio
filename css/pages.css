@@ -1,24 +1,48 @@
 /* Layout för Cases, About och Contact. */
 
 /* Cases
-   Sidan fyller skärmen. Bara bildkolumnen scrollar. */
+   Sidan fyller skärmen. Bara bildkolumnen scrollar.
+   Karusellen börjar i kolumn 6 och varje kort spänner två kolumner. */
 
 .cases-page {
+  --grid-column: calc((100vw - 2 * var(--grid-margin) - 11 * var(--grid-gap-sm)) / 12);
+  --carousel-left: calc(var(--grid-margin) + 5 * (var(--grid-column) + var(--grid-gap-sm)));
+  --case-card-width: calc(2 * var(--grid-column) + var(--grid-gap-sm));
+  /* 288 px vid 1440 px, i samma proportion som Figma på andra bredder. */
+  --case-card-hover-width: calc(var(--case-card-width) * 108 / 83);
+
   position: relative;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
 }
 
+/* Vita toningar som ligger still i karusellens över- och underkant. */
+.cases-page::before,
+.cases-page::after {
+  position: absolute;
+  right: 0;
+  left: var(--carousel-left);
+  z-index: 1;
+  height: 121px;
+  content: "";
+  pointer-events: none;
+}
+
+.cases-page::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--color-background), var(--color-background-transparent));
+}
+
+.cases-page::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--color-background), var(--color-background-transparent));
+}
+
 .cases-page__heading {
   position: absolute;
-  top: calc(50% - 7.5px);
-  left: 13.22px;
-  display: flex;
-  justify-content: center;
-  width: 181px;
-  height: 62px;
-  padding-left: 1px;
+  top: 50%;
+  left: var(--grid-margin);
   white-space: nowrap;
   transform: translateY(-50%);
 }
@@ -28,8 +52,7 @@
   top: 0;
   right: 0;
   bottom: 0;
-  /* Figmas position, men flyttas vänster när hover-texten behöver plats. */
-  left: max(210px, min(calc(100% * 5 / 12 + 9px), calc(100% - 769px)));
+  left: var(--carousel-left);
   container-type: inline-size;
   overflow-x: hidden;
   overflow-y: auto;

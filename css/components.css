@@ -20,9 +20,9 @@
    Bara bilden startar hover. Textytan tar över när kortet är öppet,
    så att muspekaren kan flyttas från bilden till Läs mer-länken. */
 
+/* Kortets bredd sätts av griddet på Cases-sidan. Höjden är alltid 4:5. */
 .case-card {
-  --card-image-width: 221px;
-  --card-image-height: 276.25px;
+  --card-image-width: var(--case-card-width);
   --card-text-opacity: 0;
   --card-text-events: none;
 
@@ -31,30 +31,51 @@
 }
 
 .case-card:is(:hover, :has(:focus-visible)) {
-  --card-image-width: 288px;
-  --card-image-height: 360px;
+  --card-image-width: var(--case-card-hover-width);
   --card-text-opacity: 1;
   --card-text-events: auto;
 }
 
-.case-card__image {
+.case-card__media {
+  --card-image-height: calc(var(--card-image-width) * 5 / 4);
+
+  position: relative;
   flex: none;
   width: var(--card-image-width);
   height: var(--card-image-height);
+  overflow: hidden;
   background-color: var(--color-image-placeholder);
-  object-fit: cover;
   pointer-events: auto;
   transition:
     width var(--card-transition),
     height var(--card-transition);
 }
 
+.case-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Beskärningen av bild 2 från Figma. */
+.case-card__image--crop-2 {
+  position: absolute;
+  top: -10.95%;
+  left: -7.66%;
+  width: 115.33%;
+  max-width: none;
+  height: 138.39%;
+  object-fit: fill;
+}
+
 .case-card__text {
+  --card-image-height: calc(var(--card-image-width) * 5 / 4);
+
   display: flex;
   flex: none;
   flex-direction: column;
   justify-content: center;
-  width: min(464.845px, calc(100cqw - 304px));
+  width: min(465px, calc(100cqw - var(--case-card-hover-width) - 16px));
   height: var(--card-image-height);
   padding-left: 32px;
   opacity: var(--card-text-opacity);
@@ -78,7 +99,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .case-card__image,
+  .case-card__media,
   .case-card__text {
     transition: none;
   }
@@ -131,6 +152,5 @@
   align-items: center;
   justify-content: center;
   gap: var(--grid-gap-sm);
-  width: 248px;
   white-space: nowrap;
 }
