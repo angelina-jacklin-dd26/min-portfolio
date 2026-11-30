@@ -1,13 +1,13 @@
 # Plan: portfolio i HTML och CSS
 
-Portfolio med Cases, About och fem projektsidor, byggd i HTML och vanlig CSS, med JavaScript bara där det behövs.
+Portfolio med Cases, About, Contact och fem projektsidor, byggd i HTML och vanlig CSS, med JavaScript bara där det behövs.
 Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/design/UhbdoY6mVqRC1uVeWqo2iE/angelina-jacklin__portfolio).
 
 ## Beslut
 
 | Område | Beslut |
 | --- | --- |
-| Sidor | Cases (`index.html`), About (`about.html`) och projektsidor i `projects/`. ABOUT och CONTACT i menyn leder båda till `about.html` |
+| Sidor | Cases (`index.html`), About (`about.html`), Contact (`contact.html`) och projektsidor i `projects/` |
 | Startsida | Figmas startsida byggs inte. Cases är start och loggan länkar dit |
 | Mobil | Designas i Figma först. Mobilsteget väntar tills ramarna är klara |
 | Karusell | Vertikal scroll som tar slut vid sista bilden |
@@ -17,6 +17,7 @@ Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/
 | Repo | Lokalt git-repo, en commit per steg. GitHub kan läggas till senare |
 | Kontaktrad | E-postadressen centreras exakt, en medveten avvikelse från Figma |
 | About | Introtext, namn och kvadratisk bild över kolumn 6–7. Kontaktraden ligger 24 px från sidans underkant. Sidan scrollar under 690 px höjd |
+| Contact | Namn och samma bild som About. Under bilden en centrerad stapel 29 px ner: Contact me, e-post, telefon, ikoner och CV. Ingen kontaktrad längst ner. Scrollar under 580 px höjd |
 | Cases-kort | Spänner två gridkolumner från kolumn 6, alltid 4:5. Hover-bilden är 288×360 px vid 1440 px och skalar i samma proportion |
 | Projektsidor | En sida per projekt i `projects/`. Övre bilden följer griddet i 16:9, faktaraderna är 64 px och e-postadressen centreras exakt |
 | Toningar | 121 px höga, fasta i karusellens över- och underkant och lika breda som hela karusellen |
