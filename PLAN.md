@@ -16,7 +16,7 @@ Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/
 | Innehåll | Platshållare från Figma, byts i ett eget steg |
 | Repo | Lokalt git-repo, en commit per steg. GitHub kan läggas till senare |
 | Kontaktrad | E-postadressen centreras exakt, en medveten avvikelse från Figma |
-| About | Introtext 164 px från toppen, namn och kvadratisk bild över kolumn 6–7. Kontaktraden ligger 24 px från sidans underkant, med Instagram och LinkedIn men utan CV. Sidan scrollar under 690 px höjd. På mobil står en pil längst ner, 16 px från underkanten och minst 64 px under texten. Pilen fäller ut kontaktuppgifterna med CV |
+| About | Introtext 164 px från toppen, namn och kvadratisk bild över kolumn 6–7. Kontaktraden ligger 24 px från sidans underkant, med Instagram och LinkedIn men utan CV. Sidan scrollar under 690 px höjd. På mobil står en pil längst ner, 16 px från underkanten och minst 48 px under texten. Pilen fäller ut kontaktuppgifterna med CV |
 | Contact | Namn och samma bild som About, 2 px över mitten. Under bilden en centrerad stapel 32 px ner: Contact me, e-post och telefon. Ikonerna och CV ligger centrerade 24 px från underkanten. Scrollar under 620 px höjd |
 | Cases-kort | Spänner två gridkolumner från kolumn 6, alltid 4:5. Hover-bilden är 288×360 px vid 1440 px och skalar i samma proportion |
 | Projektsidor | En sida per projekt i `projects/`. Övre bilden är rummet i 16:9, halvbilderna är stubben och handen. Faktaraderna är 69 px och e-postadressen centreras exakt. Mobilen använder samma bilder som desktop |

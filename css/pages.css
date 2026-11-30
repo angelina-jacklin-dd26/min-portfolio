@@ -628,8 +628,8 @@
     /* 16 px mellan rubriken och texten. */
     gap: var(--grid-gap-sm);
     margin-top: 64px;
-    /* 64 px från textsektionen i Figma, plus sektionens 16 px luft under texten. */
-    margin-bottom: calc(64px + var(--grid-margin));
+    /* 48 px från textsektionen i Figma, plus sektionens 16 px luft under texten. */
+    margin-bottom: calc(48px + var(--grid-margin));
   }
 
   .profile-page--about .profile-intro__title {
@@ -641,13 +641,13 @@
     margin-top: calc(var(--line-body) - var(--grid-gap-sm));
   }
 
-  /* Utan JavaScript står kontaktuppgifterna längst ner, minst 64 px under texten. */
+  /* Utan JavaScript står kontaktuppgifterna längst ner, minst 48 px under texten. */
   .profile-page--about .contact-details {
     position: static;
     margin-top: auto;
   }
 
-  /* Pilen står längst ner, 16 px från underkanten och minst 64 px under texten.
+  /* Pilen står längst ner, 16 px från underkanten och minst 48 px under texten.
      Ett tryck fäller ut kontaktuppgifterna 16 px under pilen. */
   .profile-page--collapsible .contact-toggle {
     position: relative;
