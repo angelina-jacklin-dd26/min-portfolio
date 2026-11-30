@@ -169,6 +169,7 @@
 
 .contact-details__social {
   display: flex;
+  align-items: center;
   gap: var(--grid-gap-sm);
 }
 
