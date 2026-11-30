@@ -9,18 +9,18 @@ Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/
 | --- | --- |
 | Sidor | Cases (`index.html`), About (`about.html`), Contact (`contact.html`) och projektsidor i `projects/` |
 | Startsida | Figmas startsida byggs inte. Cases är start och loggan länkar dit |
-| Mobil | Designas i Figma först. Mobilsteget väntar tills ramarna är klara |
+| Mobil | Under 768 px. Mobilmeny i helskärm, Cases utan rubrik och hover med lodrät Contact me, och About, Contact och projektsidorna i en kolumn |
 | Karusell | Vertikal scroll som tar slut vid sista bilden |
 | Hover | Bilden växer, grannarna flyttas undan och text visas bredvid bilden |
-| Läs mer-länkar | Leder till var sin projektsida |
+| View project-länkar | Leder till var sin projektsida. Hela kortet är klickbart |
 | Innehåll | Platshållare från Figma, byts i ett eget steg |
 | Repo | Lokalt git-repo, en commit per steg. GitHub kan läggas till senare |
 | Kontaktrad | E-postadressen centreras exakt, en medveten avvikelse från Figma |
-| About | Introtext, namn och kvadratisk bild över kolumn 6–7. Kontaktraden ligger 24 px från sidans underkant. Sidan scrollar under 690 px höjd |
-| Contact | Namn och samma bild som About. Under bilden en centrerad stapel 29 px ner: Contact me, e-post, telefon, ikoner och CV. Ingen kontaktrad längst ner. Scrollar under 580 px höjd |
+| About | Introtext 164 px från toppen, namn och kvadratisk bild över kolumn 6–7. Kontaktraden ligger 24 px från sidans underkant, med Instagram och LinkedIn men utan CV. Sidan scrollar under 690 px höjd |
+| Contact | Namn och samma bild som About, 2 px över mitten. Under bilden en centrerad stapel 32 px ner: Contact me, e-post och telefon. Ikonerna och CV ligger centrerade 24 px från underkanten. Scrollar under 620 px höjd |
 | Cases-kort | Spänner två gridkolumner från kolumn 6, alltid 4:5. Hover-bilden är 288×360 px vid 1440 px och skalar i samma proportion |
-| Projektsidor | En sida per projekt i `projects/`. Övre bilden följer griddet i 16:9, faktaraderna är 64 px och e-postadressen centreras exakt |
-| Toningar | 121 px höga, fasta i karusellens över- och underkant och lika breda som hela karusellen |
+| Projektsidor | En sida per projekt i `projects/`. Övre bilden är rummet i 16:9, halvbilderna är stubben och handen. Faktaraderna är 69 px och e-postadressen centreras exakt. Mobilen använder samma bilder som desktop |
+| Toningar | 121 px höga, fasta i karusellens över- och underkant och lika breda som hela karusellen. Behålls på desktop och mobil, trots att de är dolda i Figma |
 | Scroll | Cases ryms alltid på skärmen och bara karusellen scrollar. Projektsidorna scrollar |
 
 ## Designsystem från Figma
@@ -35,9 +35,10 @@ Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/
 
 | Del | Desktop | Mobil |
 | --- | --- | --- |
-| Cases | `73:627` | `6:298` (tom) |
-| About | `73:789` | `6:301` (tom) |
-| Contact | `73:1099` | `6:304` (tom) |
+| Cases | `132:424` | `166:2496` |
+| About | `140:1082` | `166:2887` |
+| Contact | `159:2244` | `166:2837` |
+| Projektsida | `140:942` | `166:2511` |
 | Navigation | `32:88` | `32:87`, öppen `32:135` |
 | Case-kort | `73:354`, hover `73:356` | saknas |
 | Karusell | `73:417` | saknas |
@@ -74,14 +75,14 @@ Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare 
 - [x] **5. About.** Rubrik, namn, intro, bilder och CV-grid.
 - [x] **6. Contact.** Namn, bild, sociala ikoner och kontaktuppgifter.
 - [x] **7. Mellanstorlekar.** Layouten håller från 768 till 2560 px. Figma saknar design för dessa bredder, så anpassningarna utgår från 1440 px-layouten.
-- [ ] **8. Mobil.** *Väntar på mobildesign.* Mobilmeny och de tre sidorna enligt Figma.
+- [x] **8. Mobil.** Mobilmeny, Cases, About, Contact och projektsidorna enligt Figma, plus en sista genomgång mot alla åtta ramar.
 - [ ] **9. Riktigt innehåll.** Texter, CV, bilder, alt-texter och länkar.
 - [ ] **10. Slutkontroll.** Jämförelse mot Figma, tangentbord, tillgänglighet, reducerad rörelse, webbläsare och prestanda.
 
 ## Öppna punkter
 
 - **Touch:** skärmar utan hover behöver ett eget beteende för case-texten. Bestäms i mobildesignen.
-- **Tangentbord:** hover-läget ska även visas vid fokus, så att Läs mer-länkarna går att nå.
+- **Tangentbord:** hover-läget ska även visas vid fokus, så att View project-länkarna går att nå.
 - **Sociala länkar:** LinkedIn och Instagram är platshållare tills adresserna finns.
 - **Typsnitt:** Onest laddas från Google Fonts. Överväg att lägga det lokalt i steg 10, eftersom besökares IP-adress annars skickas till Google.
 - **Kontaktuppgifter:** bekräfta att telefonnummer och e-post ska vara synliga innan sidan publiceras.

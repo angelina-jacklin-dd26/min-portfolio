@@ -31,19 +31,20 @@
 
 .cases-page::before {
   top: 0;
-  background: linear-gradient(to bottom, var(--color-background), var(--color-background-transparent));
+  background: linear-gradient(to bottom, var(--background-primary), var(--background-primary-transparent));
 }
 
 .cases-page::after {
   bottom: 0;
-  background: linear-gradient(to top, var(--color-background), var(--color-background-transparent));
+  background: linear-gradient(to top, var(--background-primary), var(--background-primary-transparent));
 }
 
-/* Contact me i nedre högra hörnet, ovanför toningen och karusellen. */
+/* Contact me i nedre högra hörnet, ovanför toningen och karusellen.
+   Avstånden till kanterna är mätta i Figma. */
 .cases-page .cases-page__contact {
   position: absolute;
-  right: var(--grid-margin);
-  bottom: 24px;
+  right: 18.5px;
+  bottom: 19.8px;
   z-index: 2;
   margin: 0;
 }
@@ -80,10 +81,6 @@
   gap: 24px;
 }
 
-.cases-page__contact-icon--mobile {
-  display: none;
-}
-
 /* Cases på mobil
    Ingen rubrik och ingen hover. Korten är centrerade och lika stora
    andel av skärmen som i Figma (226 px vid 375 px). Contact me står
@@ -110,7 +107,6 @@
 
   /* Hela bilden är länken till projektet. Texten finns kvar för skärmläsare. */
   .case-card {
-    position: relative;
     pointer-events: auto;
   }
 
@@ -123,14 +119,8 @@
     pointer-events: auto;
   }
 
-  .case-card__link::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-  }
-
   .case-card:has(:focus-visible) .case-card__media {
-    outline: 2px solid var(--color-text);
+    outline: 2px solid var(--text-primary);
     outline-offset: 2px;
   }
 
@@ -142,13 +132,8 @@
     transform: rotate(180deg);
   }
 
-  .cases-page__contact-icon {
-    display: none;
-  }
-
   /* Pilen pekar uppåt när länken är vriden. */
-  .cases-page__contact-icon--mobile {
-    display: block;
+  .cases-page .more-link__icon--mobile {
     transform: rotate(90deg);
   }
 }
@@ -161,7 +146,7 @@
   position: relative;
   min-height: max(100vh, 690px);
   min-height: max(100dvh, 690px);
-  padding-top: 148px;
+  padding-top: 164px;
 }
 
 .profile-intro {
@@ -222,18 +207,18 @@
   width: var(--profile-image-size);
   aspect-ratio: 1;
   overflow: hidden;
-  background-color: var(--color-image-placeholder);
+  background-color: var(--background-secondary);
   transform: translate(-50%, -50%);
 }
 
 /* Samma utsnitt som i Figma. */
 .profile-hero__image {
   position: absolute;
-  top: -74.92%;
-  left: -47.89%;
-  width: 164.53%;
+  top: -82.65%;
+  left: -47.34%;
+  width: 168.19%;
   max-width: none;
-  height: 205.67%;
+  height: 210.24%;
 }
 
 .profile-page .contact-details {
@@ -243,20 +228,33 @@
   left: 0;
 }
 
-/* Contact: kontaktuppgifterna ligger i en centrerad stapel 29 px under bilden. */
+/* Contact: namn och bild ligger 2 px över mitten. Kontaktuppgifterna står
+   i en centrerad stapel 32 px under bilden, och ikonerna med CV ligger
+   centrerade 24 px från sidans underkant. */
 .profile-page--contact {
-  min-height: max(100vh, 580px);
-  min-height: max(100dvh, 580px);
+  min-height: max(100vh, 620px);
+  min-height: max(100dvh, 620px);
+}
+
+.profile-page--contact .profile-hero {
+  top: calc(50% - 2px);
 }
 
 .contact-stack {
   position: absolute;
-  top: calc(50% + var(--profile-image-size) / 2 + 29px);
+  top: calc(50% + var(--profile-image-size) / 2 + 32px);
   left: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: var(--grid-gap-sm);
+  transform: translateX(-50%);
+}
+
+.contact-page__social {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
   transform: translateX(-50%);
 }
 
@@ -272,7 +270,8 @@
   font-style: normal;
 }
 
-.contact-stack__details > .link {
+/* E-post och telefon har ingen understrykning vid hover. */
+.contact-stack__details > a {
   display: block;
 }
 
@@ -300,11 +299,16 @@
   justify-self: end;
 }
 
+/* CV finns bara i mobilversionen av About. */
+.profile-page--about .contact-details__cv {
+  display: none;
+}
+
 /* Projektsida
    Allt följer 12-kolumnsgriddet. Bilderna behåller sina proportioner. */
 
 .project-page {
-  padding-top: 148px;
+  padding-top: 164px;
   padding-bottom: 24px;
 }
 
@@ -329,7 +333,7 @@
 
 .project-overview {
   align-items: center;
-  margin-top: 126px;
+  margin-top: 142px;
 }
 
 .project-facts {
@@ -341,12 +345,12 @@
   justify-content: space-between;
   gap: var(--grid-gap-sm);
   padding-block: 24px;
-  border-bottom: 1px solid var(--color-text-tertiary);
-  line-height: 15px;
+  border-bottom: 1px solid var(--border-secondary);
+  line-height: var(--line-body);
 }
 
 .project-facts__row:first-child {
-  border-top: 1px solid var(--color-text-tertiary);
+  border-top: 1px solid var(--border-secondary);
 }
 
 .project-facts__row:last-child {
@@ -365,15 +369,13 @@
   display: block;
   width: 100%;
   height: auto;
-  background-color: var(--color-image-placeholder);
+  background-color: var(--background-secondary);
   object-fit: cover;
 }
 
 .project-image--top {
   grid-column: 7 / -1;
   aspect-ratio: 16 / 9;
-  /* Visar samma utsnitt som Figma. */
-  object-position: 50% 74.56%;
 }
 
 .project-image--wide {
@@ -388,6 +390,25 @@
   aspect-ratio: 4 / 5;
 }
 
+/* Bilder med eget utsnitt ligger i en ram som klipper dem. */
+.project-image:has(> .project-image__crop) {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-image__crop {
+  position: absolute;
+  max-width: none;
+}
+
+/* Stubbens utsnitt från Figma. */
+.project-image__crop--stump {
+  top: -70.68%;
+  left: -9.69%;
+  width: 148.3%;
+  height: 177.96%;
+}
+
 .project-gallery {
   row-gap: var(--grid-gap-sm);
   margin-top: var(--grid-gap-sm);
@@ -395,15 +416,15 @@
 
 .project-divider {
   height: 0;
-  margin: 48px var(--grid-margin) 0;
+  margin: 32px var(--grid-margin) 0;
   border: 0;
-  border-top: 1px solid var(--color-text-tertiary);
+  border-top: 1px solid var(--border-secondary);
 }
 
 .more-link {
   display: flex;
   align-items: center;
-  gap: var(--grid-gap-sm);
+  gap: var(--grid-gap-xs);
   width: fit-content;
   margin: 24px var(--grid-margin) 0;
 }
@@ -412,16 +433,250 @@
   .more-link:hover .more-link__text {
     text-decoration: underline;
     text-decoration-thickness: from-font;
-    text-underline-position: from-font;
+    text-underline-offset: var(--underline-offset);
   }
 }
 
 .more-link:focus-visible .more-link__text {
   text-decoration: underline;
   text-decoration-thickness: from-font;
-  text-underline-position: from-font;
+  text-underline-offset: var(--underline-offset);
 }
 
 .project-page .contact-details {
-  margin-top: 183px;
+  margin-top: 126px;
+}
+
+/* Mobil: pilen byts mot en rak pil. */
+.more-link__icon--mobile {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .more-link__icon {
+    display: none;
+  }
+
+  .more-link__icon--mobile {
+    display: block;
+  }
+}
+
+/* Projektsida på mobil
+   En kolumn i ordningen intro, fakta, stor bild (rummet), två halva
+   bilder (stubben och handen) och bred bild. De yttre spåren plus gapet blir marginalerna, så att
+   linjen ovanför More projects kan gå kant i kant. */
+
+@media (max-width: 767.98px) {
+  .project-page {
+    --edge: calc(var(--grid-margin) - var(--grid-gap-xs));
+
+    display: grid;
+    grid-template-columns: var(--edge) 1fr 1fr var(--edge);
+    column-gap: var(--grid-gap-xs);
+    align-items: start;
+    padding-top: 132px;
+    padding-bottom: var(--grid-margin);
+  }
+
+  .project-page > * {
+    grid-column: 1 / -1;
+  }
+
+  .project-overview,
+  .project-gallery {
+    display: contents;
+  }
+
+  .project-intro {
+    display: flex;
+    flex-direction: column;
+    /* 16 px mellan rubriken och texten. */
+    gap: var(--grid-gap-sm);
+  }
+
+  .project-intro__title {
+    white-space: normal;
+  }
+
+  /* En tom rad mellan styckena, som i Figma. */
+  .project-intro__text--second {
+    margin-top: calc(var(--line-body) - var(--grid-gap-sm));
+  }
+
+  .project-facts {
+    grid-column: 2 / 4;
+    margin-top: 32px;
+  }
+
+  .project-image {
+    margin-top: var(--grid-gap-xs);
+  }
+
+  .project-image--top {
+    order: 1;
+    grid-column: 2 / 4;
+    margin-top: var(--grid-gap-sm);
+    /* 342 × 427 px i mobilramen. */
+    aspect-ratio: 342 / 427;
+  }
+
+  .project-image--left {
+    order: 2;
+    grid-column: 2;
+  }
+
+  .project-image--right {
+    order: 3;
+    grid-column: 3;
+  }
+
+  .project-image--wide {
+    order: 4;
+    grid-column: 2 / 4;
+  }
+
+  .project-divider,
+  .project-page .more-link,
+  .project-page .contact-details {
+    order: 5;
+  }
+
+  .project-divider {
+    margin: var(--grid-gap-sm) 0 0;
+  }
+
+  .project-page .more-link {
+    margin-top: 12px;
+  }
+
+  .project-page .contact-details {
+    margin-top: 96px;
+  }
+}
+
+/* About och Contact på mobil
+   Namn och bild centrerade upptill. Det som ligger längst ner står 16 px
+   från skärmens underkant och skjuts ner om sidan är för låg. */
+
+@media (max-width: 767.98px) {
+  .profile-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: 118px;
+    padding-bottom: var(--grid-margin);
+  }
+
+  .profile-page .profile-hero {
+    position: static;
+    order: -1;
+    flex-direction: column;
+    padding: 0;
+    transform: none;
+  }
+
+  .profile-page .profile-hero__first-name,
+  .profile-page .profile-hero__last-name {
+    width: auto;
+  }
+
+  /* 125 px vid 375 px, i samma proportion på andra bredder. */
+  .profile-page .profile-hero__media {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: 1;
+    width: calc(100vw * 125 / 375);
+    margin-top: 26px;
+    transform: none;
+  }
+
+  /* Mobilramens utsnitt. */
+  .profile-page .profile-hero__image {
+    top: -79.48%;
+    left: -46.95%;
+    width: 164.31%;
+    height: 205.39%;
+  }
+
+  .profile-page--about .profile-intro {
+    display: flex;
+    flex-direction: column;
+    /* 16 px mellan rubriken och texten. */
+    gap: var(--grid-gap-sm);
+    margin-top: 64px;
+    margin-bottom: 64px;
+  }
+
+  .profile-page--about .profile-intro__title {
+    white-space: normal;
+  }
+
+  /* En tom rad mellan styckena, som i Figma. */
+  .profile-page--about .profile-intro__text--second {
+    margin-top: calc(var(--line-body) - var(--grid-gap-sm));
+  }
+
+  .profile-page--about .contact-details {
+    position: static;
+    margin-top: auto;
+  }
+
+  /* Contact: Contact me, e-post och telefon 64 px under bilden.
+     Ikonerna och CV ligger längst ner, och sidans nedre padding håller plats åt dem. */
+  .profile-page--contact {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: calc(var(--grid-margin) + 24px + 64px);
+  }
+
+  .profile-page--contact .contact-stack {
+    position: static;
+    order: 2;
+    gap: var(--grid-gap-sm);
+    margin-top: 64px;
+    transform: none;
+  }
+
+  .contact-page__social {
+    bottom: var(--grid-margin);
+  }
+
+  /* CV är 20 px i mobilramarna, större än övriga länkar. */
+  .profile-page .contact-details__social .text-title {
+    font-size: 1.25rem;
+  }
+
+  .profile-page--about .contact-details__cv {
+    display: block;
+  }
+
+  /* Namn och bild ligger 5 px till vänster om mitten i mobilramen. */
+  .profile-page--contact .profile-hero__first-name,
+  .profile-page--contact .profile-hero__last-name,
+  .profile-page--contact .profile-hero__media {
+    left: -5px;
+  }
+
+  .profile-page--contact .profile-hero__first-name,
+  .profile-page--contact .profile-hero__last-name {
+    position: relative;
+  }
+}
+
+/* Kontaktraden på mobil: e-post, telefon och ikoner staplade till vänster. */
+
+@media (max-width: 767.98px) {
+  :is(.project-page, .profile-page--about) .contact-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--grid-gap-xs);
+  }
+
+  :is(.project-page, .profile-page--about) .contact-details__social {
+    order: 1;
+  }
 }

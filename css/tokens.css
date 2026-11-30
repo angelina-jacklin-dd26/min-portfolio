@@ -1,12 +1,13 @@
 /* Designvariabler från Figma. Ändra värden här, inte i komponenterna. */
 
 :root {
-  /* Färg */
-  --color-text: #000000;
-  --color-text-tertiary: #989898;
-  --color-background: #ffffff;
-  --color-background-transparent: rgb(255 255 255 / 0);
-  --color-image-placeholder: #afafaf;
+  /* Färg. Namnen följer Figmas variabler (text/primary, background/primary,
+     background/secondary och boarder/secondary). */
+  --text-primary: #171717;
+  --background-primary: #f7f7f5;
+  --background-primary-transparent: rgb(247 247 245 / 0);
+  --background-secondary: #cfcfcf;
+  --border-secondary: #989898;
 
   /* Typsnitt */
   --font-family: "Onest", system-ui, sans-serif;
@@ -25,6 +26,9 @@
   --line-subheading: 2rem;
   --line-body: 1.25rem;
 
+  /* Understrykning: samma avstånd från texten på alla länkar, oavsett textstorlek. */
+  --underline-offset: 4px;
+
   /* Rörelse. Sätt till 0ms för direkt byte som i Figma-prototypen. */
   --card-transition: 250ms ease;
 
@@ -35,9 +39,12 @@
   --grid-gap-xs: 8px;
 }
 
-/* Mobil: Figmas mobilläge har mindre länktext. */
+/* Mobil: Figmas mobilläge har mindre rubriker och länktext.
+   Radhöjden 46 px ger samma radavstånd som namnet i mobilramen. */
 @media (max-width: 767.98px) {
   :root {
+    --text-heading: 2.4375rem;
+    --line-heading: 2.875rem;
     --text-link-sm: 1rem;
   }
 }

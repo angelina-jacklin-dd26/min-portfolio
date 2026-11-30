@@ -5,20 +5,20 @@
 .link:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: from-font;
-  text-underline-position: from-font;
+  text-underline-offset: var(--underline-offset);
 }
 
 @media (hover: hover) {
   .link:hover {
     text-decoration: underline;
     text-decoration-thickness: from-font;
-    text-underline-position: from-font;
+    text-underline-offset: var(--underline-offset);
   }
 }
 
 /* Case-kort
    Bara bilden startar hover. Textytan tar över när kortet är öppet,
-   så att muspekaren kan flyttas från bilden till Läs mer-länken. */
+   så att muspekaren kan flyttas från bilden till View project-länken. */
 
 /* Kortets bredd sätts av griddet på Cases-sidan. Höjden är alltid 4:5. */
 .case-card {
@@ -26,6 +26,7 @@
   --card-text-opacity: 0;
   --card-text-events: none;
 
+  position: relative;
   display: flex;
   pointer-events: none;
 }
@@ -44,7 +45,7 @@
   width: var(--card-image-width);
   height: var(--card-image-height);
   overflow: hidden;
-  background-color: var(--color-image-placeholder);
+  background-color: var(--background-secondary);
   pointer-events: auto;
   transition:
     width var(--card-transition),
@@ -75,7 +76,8 @@
   flex: none;
   flex-direction: column;
   justify-content: center;
-  width: min(465px, calc(100cqw - var(--case-card-hover-width) - 16px));
+  /* Texten är 370 px bred i Figma, plus 32 px avstånd till bilden. */
+  width: min(402px, calc(100cqw - var(--case-card-hover-width) - 16px));
   height: var(--card-image-height);
   padding-left: 32px;
   opacity: var(--card-text-opacity);
@@ -89,13 +91,23 @@
   margin-top: 12px;
 }
 
+/* View project är 16 px i hover-kortet i Figma, mindre än övriga länkar på desktop. */
 .case-card__link {
   display: block;
+  font-size: var(--text-body);
   width: fit-content;
   margin-top: 32px;
   text-decoration: underline;
   text-decoration-thickness: from-font;
-  text-underline-position: from-font;
+  text-underline-offset: var(--underline-offset);
+}
+
+/* View project-länken täcker hela kortet, så att bild och text går att klicka på.
+   Ytan följer textens pointer-events och fångar alltså musen först när kortet är öppet. */
+.case-card__link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -154,7 +166,7 @@
 
 @media (max-width: 767.98px) {
   .site-header {
-    background-color: var(--color-background);
+    background-color: var(--background-primary);
     pointer-events: auto;
   }
 

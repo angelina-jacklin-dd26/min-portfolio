@@ -19,8 +19,8 @@ html {
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: var(--color-background);
-  color: var(--color-text);
+  background-color: var(--background-primary);
+  color: var(--text-primary);
   font-family: var(--font-family);
   font-size: var(--text-body);
   font-weight: var(--font-weight-regular);
@@ -54,7 +54,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-text);
+  outline: 2px solid var(--text-primary);
   outline-offset: 2px;
 }
 
