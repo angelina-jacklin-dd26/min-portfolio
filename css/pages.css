@@ -510,6 +510,15 @@
     margin-top: 32px;
   }
 
+  /* På mobil visas bara tre faktarader. Team och linjen ovanför döljs. */
+  .project-facts__row:last-child {
+    display: none;
+  }
+
+  .project-facts__row:nth-last-child(2) {
+    border-bottom: 0;
+  }
+
   .project-image {
     margin-top: var(--grid-gap-xs);
   }
