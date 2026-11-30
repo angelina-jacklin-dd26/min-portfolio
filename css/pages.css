@@ -82,6 +82,12 @@
   padding-top: 148px;
 }
 
+/* Contact har ingen introtext, så sidan klarar lägre skärmar innan den scrollar. */
+.profile-page--contact {
+  min-height: max(100vh, 510px);
+  min-height: max(100dvh, 510px);
+}
+
 .profile-intro {
   --grid-columns: 6;
 
