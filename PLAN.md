@@ -44,6 +44,10 @@ Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/
 | Karusell | `73:417` | saknas |
 | CV-grid | `73:998` | saknas |
 
+## Publicering
+
+GitHub Pages låter webbläsare spara filer i 10 minuter. Därför har alla CSS- och JS-länkar ett versionsnummer, till exempel `css/pages.css?v=2026-11-30-3`. Byt numret i alla HTML-filer när CSS eller JS ändras, så att besökare får de nya filerna direkt.
+
 ## Filstruktur
 
 ```text
