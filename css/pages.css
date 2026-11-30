@@ -299,6 +299,11 @@
   justify-self: end;
 }
 
+/* Pilen som fäller ut kontaktuppgifterna finns bara på mobil. */
+.contact-toggle {
+  display: none;
+}
+
 /* CV finns bara i mobilversionen av About. */
 .profile-page--about .contact-details__cv {
   display: none;
@@ -566,8 +571,8 @@
 }
 
 /* About och Contact på mobil
-   Namn och bild centrerade upptill. På About följer kontaktuppgifterna
-   116 px under textsektionen. På Contact står ikonerna 16 px från
+   Namn och bild centrerade upptill. På About står en pil längst ner som
+   fäller ut kontaktuppgifterna. På Contact står ikonerna 16 px från
    skärmens underkant och skjuts ner om sidan är för låg. */
 
 @media (max-width: 767.98px) {
@@ -623,6 +628,8 @@
     /* 16 px mellan rubriken och texten. */
     gap: var(--grid-gap-sm);
     margin-top: 64px;
+    /* 64 px från textsektionen i Figma, plus sektionens 16 px luft under texten. */
+    margin-bottom: calc(64px + var(--grid-margin));
   }
 
   .profile-page--about .profile-intro__title {
@@ -634,11 +641,49 @@
     margin-top: calc(var(--line-body) - var(--grid-gap-sm));
   }
 
-  /* Fast avstånd under texten: 116 px från textsektionen,
-     plus sektionens 16 px luft under texten. */
+  /* Utan JavaScript står kontaktuppgifterna längst ner, minst 64 px under texten. */
   .profile-page--about .contact-details {
     position: static;
-    margin-top: calc(116px + var(--grid-margin));
+    margin-top: auto;
+  }
+
+  /* Pilen står längst ner, 16 px från underkanten och minst 64 px under texten.
+     Ett tryck fäller ut kontaktuppgifterna 16 px under pilen. */
+  .profile-page--collapsible .contact-toggle {
+    position: relative;
+    display: block;
+    align-self: flex-start;
+    margin: auto 0 0 var(--grid-margin);
+  }
+
+  /* Större tryckyta än själva pilen. */
+  .contact-toggle::before {
+    position: absolute;
+    inset: -10px;
+    content: "";
+  }
+
+  .contact-toggle img {
+    transition: transform var(--card-transition);
+  }
+
+  .profile-page--contact-open .contact-toggle img {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-toggle img {
+      transition: none;
+    }
+  }
+
+  .profile-page--about.profile-page--collapsible .contact-details {
+    display: none;
+    margin-top: var(--grid-margin);
+  }
+
+  .profile-page--collapsible.profile-page--contact-open .contact-details {
+    display: flex;
   }
 
   /* Contact: Contact me, e-post och telefon 64 px under bilden.
