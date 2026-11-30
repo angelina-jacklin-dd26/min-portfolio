@@ -92,6 +92,12 @@
     --case-card-width: calc(100vw * 226 / 375);
   }
 
+  /* Den övre toningen börjar under menyraden (52 px), så att hela toningen
+     syns och ser likadan ut som den nedre. */
+  .cases-page::before {
+    top: 52px;
+  }
+
   .cases-page__heading {
     display: none;
   }
