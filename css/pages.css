@@ -566,8 +566,9 @@
 }
 
 /* About och Contact på mobil
-   Namn och bild centrerade upptill. Det som ligger längst ner står 16 px
-   från skärmens underkant och skjuts ner om sidan är för låg. */
+   Namn och bild centrerade upptill. På About följer kontaktuppgifterna
+   126 px under textsektionen. På Contact står ikonerna 16 px från
+   skärmens underkant och skjuts ner om sidan är för låg. */
 
 @media (max-width: 767.98px) {
   .profile-page {
@@ -622,7 +623,6 @@
     /* 16 px mellan rubriken och texten. */
     gap: var(--grid-gap-sm);
     margin-top: 64px;
-    margin-bottom: 64px;
   }
 
   .profile-page--about .profile-intro__title {
@@ -634,9 +634,11 @@
     margin-top: calc(var(--line-body) - var(--grid-gap-sm));
   }
 
+  /* Fast avstånd under texten: 126 px från textsektionen i Figma,
+     plus sektionens 16 px luft under texten. */
   .profile-page--about .contact-details {
     position: static;
-    margin-top: auto;
+    margin-top: calc(126px + var(--grid-margin));
   }
 
   /* Contact: Contact me, e-post och telefon 64 px under bilden.
