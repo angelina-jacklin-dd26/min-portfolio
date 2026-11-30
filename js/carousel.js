@@ -4,5 +4,11 @@
 const carousel = document.querySelector(".carousel");
 
 if (carousel) {
-  carousel.scrollTop = Number(carousel.dataset.startScroll) || 0;
+  if (window.matchMedia("(max-width: 767.98px)").matches) {
+    // Mobil: andra bilden börjar 5,5 px från skärmens överkant, delvis under navigationen.
+    const secondCard = carousel.querySelectorAll(".case-card")[1];
+    carousel.scrollTop = secondCard ? secondCard.offsetTop - 5.5 : 0;
+  } else {
+    carousel.scrollTop = Number(carousel.dataset.startScroll) || 0;
+  }
 }

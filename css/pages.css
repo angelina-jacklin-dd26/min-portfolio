@@ -80,6 +80,79 @@
   gap: 24px;
 }
 
+.cases-page__contact-icon--mobile {
+  display: none;
+}
+
+/* Cases på mobil
+   Ingen rubrik och ingen hover. Korten är centrerade och lika stora
+   andel av skärmen som i Figma (226 px vid 375 px). Contact me står
+   lodrätt i nedre högra hörnet och läses nerifrån och upp. */
+
+@media (max-width: 767.98px) {
+  .cases-page {
+    --carousel-left: 0px;
+    --case-card-width: calc(100vw * 226 / 375);
+  }
+
+  .cases-page__heading {
+    display: none;
+  }
+
+  .carousel__list {
+    align-items: center;
+  }
+
+  .case-card,
+  .case-card:is(:hover, :has(:focus-visible)) {
+    --card-image-width: var(--case-card-width);
+  }
+
+  /* Hela bilden är länken till projektet. Texten finns kvar för skärmläsare. */
+  .case-card {
+    position: relative;
+    pointer-events: auto;
+  }
+
+  .case-card__text {
+    width: 0;
+    height: 0;
+    padding: 0;
+    overflow: hidden;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .case-card__link::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .case-card:has(:focus-visible) .case-card__media {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+  }
+
+  .cases-page .cases-page__contact {
+    right: 20px;
+    bottom: var(--grid-margin);
+    gap: var(--grid-gap-xs);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .cases-page__contact-icon {
+    display: none;
+  }
+
+  /* Pilen pekar uppåt när länken är vriden. */
+  .cases-page__contact-icon--mobile {
+    display: block;
+    transform: rotate(90deg);
+  }
+}
+
 /* About
    Intro upptill, namn och bild centrerade på höjden och kontaktraden nertill.
    Sidan har en minsta höjd så att delarna aldrig krockar på låga skärmar. */
