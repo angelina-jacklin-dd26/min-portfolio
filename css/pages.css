@@ -237,55 +237,58 @@
 /* About på desktop: namn och bild står i mitten av sidan men alltid minst
    64 px under texten. De två lika flexibla raderna centrerar bilden, och
    blir den övre raden för låg för texten skjuts bilden nedåt i stället.
-   Längst ner, 24 px från underkanten, står en centrerad pil som fäller ut
-   kontaktraden 16 px under sig. Sidan blir då längre och rullar ner.
-   Utan JavaScript står kontaktraden där pilen annars står. */
+   Längst ner, 24 px från underkanten, står en centrerad pil. Ett tryck
+   fäller upp kontaktraden 24 px från underkanten och flyttar pilen 16 px
+   ovanför den. Pil och kontaktrad ligger ovanpå sidan, så text, namn och
+   bild står kvar på exakt samma ställe och sidan blir inte längre.
+   Utan JavaScript står kontaktraden längst ner direkt. */
 @media (min-width: 768px) {
   .profile-page--about {
     display: grid;
-    grid-template-rows: 1fr auto 1fr auto;
+    /* Den nedre raden håller plats åt pilen: 64 px luft, pilen och 24 px. */
+    grid-template-rows: 1fr auto minmax(112px, 1fr);
     height: max(100vh, 690px);
     height: max(100dvh, 690px);
-    padding-block: 24px;
+    padding-top: 0;
   }
 
   .profile-page--about .profile-intro {
-    /* 164 px från sidans överkant. */
-    padding-top: 140px;
+    padding-top: 164px;
     padding-bottom: 64px;
   }
 
-  .profile-page--about .contact-details {
-    position: static;
-    grid-row: 3;
-    align-self: end;
-    margin-top: 64px;
+  .profile-page--collapsible .contact-toggle {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    display: block;
+    transform: translateX(-50%);
+    transition: bottom var(--card-transition);
   }
 
-  .profile-page--collapsible .contact-toggle {
-    position: relative;
-    display: block;
-    grid-row: 3;
-    align-self: end;
-    justify-self: center;
-    margin-top: 64px;
+  /* Pilen står 16 px ovanför den utfällda kontaktraden, som är 24 px hög. */
+  .profile-page--contact-open .contact-toggle {
+    bottom: calc(24px + 24px + var(--grid-margin));
   }
 
   .profile-page--about.profile-page--collapsible .contact-details {
-    display: none;
-    grid-row: 4;
-    margin-top: var(--grid-margin);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--card-transition),
+      visibility var(--card-transition);
   }
 
   .profile-page--collapsible.profile-page--contact-open .contact-details {
-    display: grid;
+    visibility: visible;
+    opacity: 1;
   }
 
-  /* Sidan växer med kontaktraden (24 px) och luften ovanför den, så att
-     namn, bild och pil står kvar på samma ställe. */
-  .profile-page--about.profile-page--contact-open {
-    height: calc(max(100vh, 690px) + 24px + var(--grid-margin));
-    height: calc(max(100dvh, 690px) + 24px + var(--grid-margin));
+  @media (prefers-reduced-motion: reduce) {
+    .profile-page--collapsible .contact-toggle,
+    .profile-page--about.profile-page--collapsible .contact-details {
+      transition: none;
+    }
   }
 
   /* Lika breda sidokolumner håller bilden exakt i mitten, och raden blir
