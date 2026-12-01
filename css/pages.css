@@ -234,6 +234,53 @@
   left: 0;
 }
 
+/* About på desktop: bilden står i mitten av sidan men alltid minst 64 px
+   under texten. De två lika flexibla raderna centrerar bilden, och blir
+   den övre raden för låg för texten skjuts bilden nedåt i stället.
+   Kontaktraden ligger i den nedre raden, 24 px från underkanten och minst
+   64 px under bilden. Får inte allt plats växer innehållet ut under sidan. */
+@media (min-width: 768px) {
+  .profile-page--about {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    height: max(100vh, 690px);
+    height: max(100dvh, 690px);
+    padding-top: 0;
+  }
+
+  .profile-page--about .contact-details {
+    position: static;
+    grid-row: 3;
+    align-self: end;
+    margin-block: 64px 24px;
+  }
+
+  .profile-page--about .profile-intro {
+    padding-top: 164px;
+    padding-bottom: 64px;
+  }
+
+  /* Lika breda sidokolumner håller bilden exakt i mitten, och raden blir
+     lika hög som bilden. */
+  .profile-page--about .profile-hero {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    transform: none;
+  }
+
+  .profile-page--about .profile-hero__last-name {
+    justify-self: end;
+  }
+
+  .profile-page--about .profile-hero__media {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+  }
+}
+
 /* Contact: namn och bild ligger 2 px över mitten. Kontaktuppgifterna står
    i en centrerad stapel 32 px under bilden, och ikonerna med CV ligger
    centrerade 24 px från sidans underkant. */
