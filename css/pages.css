@@ -258,37 +258,14 @@
   }
 
   .profile-page--collapsible .contact-toggle {
-    position: absolute;
     bottom: 24px;
     left: 50%;
-    display: block;
     transform: translateX(-50%);
-    transition: bottom var(--card-transition);
   }
 
   /* Pilen står 16 px ovanför den utfällda kontaktraden, som är 24 px hög. */
   .profile-page--contact-open .contact-toggle {
     bottom: calc(24px + 24px + var(--grid-margin));
-  }
-
-  .profile-page--about.profile-page--collapsible .contact-details {
-    visibility: hidden;
-    opacity: 0;
-    transition:
-      opacity var(--card-transition),
-      visibility var(--card-transition);
-  }
-
-  .profile-page--collapsible.profile-page--contact-open .contact-details {
-    visibility: visible;
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .profile-page--collapsible .contact-toggle,
-    .profile-page--about.profile-page--collapsible .contact-details {
-      transition: none;
-    }
   }
 
   /* Lika breda sidokolumner håller bilden exakt i mitten, och raden blir
@@ -404,8 +381,32 @@
   transform: rotate(180deg);
 }
 
+/* Med JavaScript ligger pil och kontaktrad ovanpå sidan. Pilen flyttas upp
+   och kontaktraden tonas in, så att inget annat på sidan flyttar sig.
+   Var de står bestäms för desktop och mobil var för sig. */
+.profile-page--collapsible .contact-toggle {
+  position: absolute;
+  display: block;
+  transition: bottom var(--card-transition);
+}
+
+.profile-page--about.profile-page--collapsible .contact-details {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--card-transition),
+    visibility var(--card-transition);
+}
+
+.profile-page--collapsible.profile-page--contact-open .contact-details {
+  visibility: visible;
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .contact-toggle img {
+  .contact-toggle img,
+  .profile-page--collapsible .contact-toggle,
+  .profile-page--about.profile-page--collapsible .contact-details {
     transition: none;
   }
 }
@@ -416,7 +417,7 @@
 }
 
 /* Projektsida
-   Allt följer 12-kolumnsgriddet. Bilderna behåller sina proportioner. */
+   Introt följer 12-kolumnsgriddet och bilderna galleriets eget grid. */
 
 .project-page {
   padding-top: 164px;
@@ -442,13 +443,32 @@
   grid-column: 5 / span 2;
 }
 
-.project-overview {
-  align-items: center;
-  margin-top: 142px;
+/* Bildgalleriet följer griddet i Figma: två kolumner med 16 px mellan och
+   fem lika höga rader. En rad är 397,6 px hög när kolumnen är 696 px bred
+   och skalar med bredden. Faktan står centrerad i första raden bredvid
+   rummet, den breda bilden tar rad 2–3 och handen och stubben rad 4–5.
+   Blir faktan högre än raden på smala skärmar växer bara den raden. */
+.project-page {
+  container-type: inline-size;
 }
 
+.project-gallery {
+  --gallery-row: calc((100cqw - 2 * var(--grid-margin) - var(--grid-gap-sm)) / 2 * 397.6 / 696);
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(var(--gallery-row), auto) repeat(4, var(--gallery-row));
+  gap: var(--grid-gap-sm);
+  margin-top: 142px;
+  padding-inline: var(--grid-margin);
+}
+
+/* Fem av tolv kolumner i sidans grid, som i Figma. */
 .project-facts {
-  grid-column: 1 / span 5;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  width: calc((100% + var(--grid-gap-sm)) * 5 / 6 - var(--grid-gap-sm));
 }
 
 .project-facts__row {
@@ -476,29 +496,38 @@
   text-align: right;
 }
 
+/* Bilderna fyller sina rutor i griddet och beskärs från mitten. De
+   bestämmer aldrig själva radernas höjd. */
 .project-image {
   display: block;
   width: 100%;
-  height: auto;
+  /* Höjden 0 gör att bilden inte driver upp raden. Den fyller sedan rutan. */
+  height: 0;
+  min-height: 100%;
   background-color: var(--background-secondary);
   object-fit: cover;
 }
 
-.project-image--top {
-  grid-column: 7 / -1;
-  aspect-ratio: 16 / 9;
+.project-image--interior {
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .project-image--wide {
   grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
+  grid-row: 2 / span 2;
   /* Bilden är vänd upp och ner i Figma. */
   transform: rotate(180deg);
 }
 
-.project-image--half {
-  grid-column: span 6;
-  aspect-ratio: 4 / 5;
+.project-image--sketch {
+  grid-column: 1;
+  grid-row: 4 / span 2;
+}
+
+.project-image--marble {
+  grid-column: 2;
+  grid-row: 4 / span 2;
 }
 
 /* Bilder med eget utsnitt ligger i en ram som klipper dem. */
@@ -513,16 +542,11 @@
 }
 
 /* Stubbens utsnitt från Figma. */
-.project-image__crop--stump {
-  top: -70.68%;
-  left: -9.69%;
-  width: 148.3%;
-  height: 177.96%;
-}
-
-.project-gallery {
-  row-gap: var(--grid-gap-sm);
-  margin-top: var(--grid-gap-sm);
+.project-image__crop--marble {
+  top: -89.03%;
+  left: -7.3%;
+  width: 149.8%;
+  height: 189.03%;
 }
 
 .project-divider {
@@ -574,9 +598,9 @@
 }
 
 /* Projektsida på mobil
-   En kolumn i ordningen intro, fakta, stor bild (rummet), två halva
-   bilder (stubben och handen) och bred bild. De yttre spåren plus gapet blir marginalerna, så att
-   linjen ovanför More projects kan gå kant i kant. */
+   En kolumn i ordningen intro, fakta och bildgalleriet. De yttre spåren
+   plus gapet blir marginalerna, så att linjen ovanför More projects kan gå
+   kant i kant. */
 
 @media (max-width: 767.98px) {
   .project-page {
@@ -595,9 +619,18 @@
     grid-column: 1 / -1;
   }
 
-  .project-overview,
+  /* Mobilgriddet i Figma: två kolumner med 8 px mellan och fyra lika höga
+     rader. En rad är 197,25 px hög när kolumnen är 167,5 px bred och skalar
+     med bredden. Faktan står ovanför, 16 px från rummet som tar rad 1–2.
+     Handen och stubben står i rad 3 och den breda bilden i rad 4. */
   .project-gallery {
-    display: contents;
+    --gallery-row: calc((100cqw - 2 * var(--grid-margin) - var(--grid-gap-xs)) / 2 * 197.25 / 167.5);
+
+    grid-column: 2 / 4;
+    grid-template-rows: auto repeat(4, var(--gallery-row));
+    gap: var(--grid-gap-xs);
+    margin-top: 0;
+    padding-inline: 0;
   }
 
   .project-intro {
@@ -617,8 +650,11 @@
   }
 
   .project-facts {
-    grid-column: 2 / 4;
+    grid-column: 1 / -1;
+    align-self: start;
+    width: auto;
     margin-top: 32px;
+    margin-bottom: calc(var(--grid-margin) - var(--grid-gap-xs));
   }
 
   /* På mobil visas bara tre faktarader. Team och linjen ovanför döljs. */
@@ -630,37 +666,32 @@
     border-bottom: 0;
   }
 
-  .project-image {
-    margin-top: var(--grid-gap-xs);
+  .project-image--interior {
+    grid-column: 1 / -1;
+    grid-row: 2 / span 2;
   }
 
-  .project-image--top {
-    order: 1;
-    grid-column: 2 / 4;
-    margin-top: var(--grid-gap-sm);
-    /* 342 × 427 px i mobilramen. */
-    aspect-ratio: 342 / 427;
+  .project-image--sketch {
+    grid-column: 1;
+    grid-row: 4;
   }
 
-  .project-image--left {
-    order: 2;
+  .project-image--marble {
     grid-column: 2;
-  }
-
-  .project-image--right {
-    order: 3;
-    grid-column: 3;
+    grid-row: 4;
   }
 
   .project-image--wide {
-    order: 4;
-    grid-column: 2 / 4;
+    grid-column: 1 / -1;
+    grid-row: 5;
   }
 
-  .project-divider,
-  .project-page .more-link,
-  .project-page .contact-details {
-    order: 5;
+  /* Stubbens utsnitt i mobilramen. */
+  .project-image__crop--marble {
+    top: -70.48%;
+    left: 0;
+    width: 132.94%;
+    height: 170.48%;
   }
 
   .project-divider {
@@ -753,22 +784,37 @@
     margin-top: auto;
   }
 
-  /* Pilen står längst ner, 16 px från underkanten och minst 48 px under texten.
-     Ett tryck fäller ut kontaktuppgifterna 16 px under pilen. */
+  /* Pilen står 16 px från underkanten. Ett tryck fäller upp kontaktuppgifterna
+     16 px från underkanten och flyttar pilen 16 px ovanför dem. Sidan har
+     alltid plats för det utfällda läget under texten, så inget flyttar sig
+     och ingen rullning behövs när de fälls ut. */
+  .profile-page--about.profile-page--collapsible {
+    /* E-post, telefon och ikonraden med 8 px mellan: 20 + 20 + 24 + 2 × 8 px. */
+    --about-contact-height: calc(2 * var(--line-body) + 24px + 2 * var(--grid-gap-xs));
+
+    /* 16 px under kontaktraden, raden, 16 px, pilen och 16 px under texten. */
+    padding-bottom: calc(3 * var(--grid-margin) + var(--about-contact-height) + 24px);
+  }
+
+  .profile-page--about.profile-page--collapsible .profile-intro {
+    margin-bottom: 0;
+  }
+
   .profile-page--collapsible .contact-toggle {
-    position: relative;
-    display: block;
-    align-self: flex-start;
-    margin: auto 0 0 var(--grid-margin);
+    bottom: var(--grid-margin);
+    left: var(--grid-margin);
+  }
+
+  .profile-page--contact-open .contact-toggle {
+    bottom: calc(2 * var(--grid-margin) + var(--about-contact-height));
   }
 
   .profile-page--about.profile-page--collapsible .contact-details {
-    display: none;
-    margin-top: var(--grid-margin);
-  }
-
-  .profile-page--collapsible.profile-page--contact-open .contact-details {
-    display: flex;
+    position: absolute;
+    right: 0;
+    bottom: var(--grid-margin);
+    left: 0;
+    margin: 0;
   }
 
   /* Contact: Contact me, e-post och telefon 64 px under bilden.
