@@ -1,4 +1,4 @@
-// About på mobil: pilen fäller ut kontaktuppgifterna under texten.
+// About: pilen längst ner fäller ut kontaktuppgifterna.
 // Utan JavaScript syns kontaktuppgifterna direkt och pilen döljs.
 
 const page = document.querySelector(".profile-page--about");
