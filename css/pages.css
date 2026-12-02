@@ -24,7 +24,7 @@
   right: 0;
   left: var(--carousel-left);
   z-index: 1;
-  height: 121px;
+  height: 7.5625rem;
   content: "";
   pointer-events: none;
 }
@@ -43,8 +43,8 @@
    Avstånden till kanterna är mätta i Figma. */
 .cases-page .cases-page__contact {
   position: absolute;
-  right: 18.5px;
-  bottom: 19.8px;
+  right: 1.15625rem;
+  bottom: 1.2375rem;
   z-index: 2;
   margin: 0;
 }
@@ -78,7 +78,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: 1.5rem;
 }
 
 /* Cases på mobil
@@ -88,14 +88,14 @@
 
 @media (max-width: 767.98px) {
   .cases-page {
-    --carousel-left: 0px;
+    --carousel-left: 0rem;
     --case-card-width: calc(100vw * 226 / 375);
   }
 
   /* Den övre toningen börjar under menyraden (52 px), så att hela toningen
      syns och ser likadan ut som den nedre. */
   .cases-page::before {
-    top: 52px;
+    top: 3.25rem;
   }
 
   .cases-page__heading {
@@ -131,7 +131,7 @@
   }
 
   .cases-page .cases-page__contact {
-    right: 20px;
+    right: 1.25rem;
     bottom: var(--grid-margin);
     gap: var(--grid-gap-xs);
     writing-mode: vertical-rl;
@@ -150,9 +150,9 @@
 
 .profile-page {
   position: relative;
-  min-height: max(100vh, 690px);
-  min-height: max(100dvh, 690px);
-  padding-top: 164px;
+  min-height: max(100vh, 43.125rem);
+  min-height: max(100dvh, 43.125rem);
+  padding-top: 10.25rem;
 }
 
 .profile-intro {
@@ -198,11 +198,11 @@
 }
 
 .profile-hero__first-name {
-  width: 244px;
+  width: 15.25rem;
 }
 
 .profile-hero__last-name {
-  width: 194px;
+  width: 12.125rem;
 }
 
 /* Kvadratisk bild över kolumn 6–7, exakt i mitten av sidan. */
@@ -230,7 +230,7 @@
 .profile-page .contact-details {
   position: absolute;
   right: 0;
-  bottom: 24px;
+  bottom: 1.5rem;
   left: 0;
 }
 
@@ -246,26 +246,26 @@
   .profile-page--about {
     display: grid;
     /* Den nedre raden håller plats åt pilen: 64 px luft, pilen och 24 px. */
-    grid-template-rows: 1fr auto minmax(112px, 1fr);
-    height: max(100vh, 690px);
-    height: max(100dvh, 690px);
+    grid-template-rows: 1fr auto minmax(7rem, 1fr);
+    height: max(100vh, 43.125rem);
+    height: max(100dvh, 43.125rem);
     padding-top: 0;
   }
 
   .profile-page--about .profile-intro {
-    padding-top: 164px;
-    padding-bottom: 64px;
+    padding-top: 10.25rem;
+    padding-bottom: 4rem;
   }
 
   .profile-page--collapsible .contact-toggle {
-    bottom: 24px;
+    bottom: 1.5rem;
     left: 50%;
     transform: translateX(-50%);
   }
 
   /* Pilen står 16 px ovanför den utfällda kontaktraden, som är 24 px hög. */
   .profile-page--contact-open .contact-toggle {
-    bottom: calc(24px + 24px + var(--grid-margin));
+    bottom: calc(1.5rem + 1.5rem + var(--grid-margin));
   }
 
   /* Lika breda sidokolumner håller bilden exakt i mitten, och raden blir
@@ -293,17 +293,17 @@
    i en centrerad stapel 32 px under bilden, och ikonerna med CV ligger
    centrerade 24 px från sidans underkant. */
 .profile-page--contact {
-  min-height: max(100vh, 620px);
-  min-height: max(100dvh, 620px);
+  min-height: max(100vh, 38.75rem);
+  min-height: max(100dvh, 38.75rem);
 }
 
 .profile-page--contact .profile-hero {
-  top: calc(50% - 2px);
+  top: calc(50% - 0.125rem);
 }
 
 .contact-stack {
   position: absolute;
-  top: calc(50% + var(--profile-image-size) / 2 + 32px);
+  top: calc(50% + var(--profile-image-size) / 2 + 2rem);
   left: 50%;
   display: flex;
   flex-direction: column;
@@ -314,7 +314,7 @@
 
 .contact-page__social {
   position: absolute;
-  bottom: 24px;
+  bottom: 1.5rem;
   left: 50%;
   transform: translateX(-50%);
 }
@@ -369,7 +369,7 @@
 /* Större tryckyta än själva pilen. */
 .contact-toggle::before {
   position: absolute;
-  inset: -10px;
+  inset: -0.625rem;
   content: "";
 }
 
@@ -411,17 +411,12 @@
   }
 }
 
-/* CV finns bara i mobilversionen av About. */
-.profile-page--about .contact-details__cv {
-  display: none;
-}
-
 /* Projektsida
    Introt följer 12-kolumnsgriddet och bilderna galleriets eget grid. */
 
 .project-page {
-  padding-top: 164px;
-  padding-bottom: 24px;
+  padding-top: 10.25rem;
+  padding-bottom: 1.5rem;
 }
 
 .project-intro {
@@ -459,7 +454,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: minmax(var(--gallery-row), auto) repeat(4, var(--gallery-row));
   gap: var(--grid-gap-sm);
-  margin-top: 142px;
+  margin-top: 8.875rem;
   padding-inline: var(--grid-margin);
 }
 
@@ -475,7 +470,7 @@
   display: flex;
   justify-content: space-between;
   gap: var(--grid-gap-sm);
-  padding-block: 24px;
+  padding-block: 1.5rem;
   border-bottom: 1px solid var(--border-secondary);
   line-height: var(--line-body);
 }
@@ -551,7 +546,7 @@
 
 .project-divider {
   height: 0;
-  margin: 32px var(--grid-margin) 0;
+  margin: 2rem var(--grid-margin) 0;
   border: 0;
   border-top: 1px solid var(--border-secondary);
 }
@@ -561,7 +556,7 @@
   align-items: center;
   gap: var(--grid-gap-xs);
   width: fit-content;
-  margin: 24px var(--grid-margin) 0;
+  margin: 1.5rem var(--grid-margin) 0;
 }
 
 @media (hover: hover) {
@@ -579,7 +574,7 @@
 }
 
 .project-page .contact-details {
-  margin-top: 126px;
+  margin-top: 7.875rem;
 }
 
 /* Mobil: pilen byts mot en rak pil. */
@@ -611,7 +606,7 @@
     column-gap: var(--grid-gap-xs);
     align-items: start;
     /* Rubriken börjar 100 px från toppen, 48 px under menyn. */
-    padding-top: 100px;
+    padding-top: 6.25rem;
     padding-bottom: var(--grid-margin);
   }
 
@@ -653,7 +648,7 @@
     grid-column: 1 / -1;
     align-self: start;
     width: auto;
-    margin-top: 32px;
+    margin-top: 2rem;
     margin-bottom: calc(var(--grid-margin) - var(--grid-gap-xs));
   }
 
@@ -699,11 +694,11 @@
   }
 
   .project-page .more-link {
-    margin-top: 12px;
+    margin-top: 0.75rem;
   }
 
   .project-page .contact-details {
-    margin-top: 96px;
+    margin-top: 6rem;
   }
 }
 
@@ -718,7 +713,7 @@
     flex-direction: column;
     min-height: 100vh;
     min-height: 100dvh;
-    padding-top: 118px;
+    padding-top: 7.375rem;
     padding-bottom: var(--grid-margin);
   }
 
@@ -737,7 +732,7 @@
 
   /* JACKLIN ligger 38 px under ANGELINA i mobilramarna. */
   .profile-page .profile-hero__last-name {
-    margin-top: -8px;
+    margin-top: -0.5rem;
   }
 
   /* 125 px vid 375 px, i samma proportion på andra bredder. */
@@ -747,7 +742,7 @@
     left: auto;
     order: 1;
     width: calc(100vw * 125 / 375);
-    margin-top: 34px;
+    margin-top: 2.125rem;
     transform: none;
   }
 
@@ -764,9 +759,9 @@
     flex-direction: column;
     /* 16 px mellan rubriken och texten. */
     gap: var(--grid-gap-sm);
-    margin-top: 64px;
+    margin-top: 4rem;
     /* 48 px från textsektionen i Figma, plus sektionens 16 px luft under texten. */
-    margin-bottom: calc(48px + var(--grid-margin));
+    margin-bottom: calc(3rem + var(--grid-margin));
   }
 
   .profile-page--about .profile-intro__title {
@@ -790,10 +785,10 @@
      och ingen rullning behövs när de fälls ut. */
   .profile-page--about.profile-page--collapsible {
     /* E-post, telefon och ikonraden med 8 px mellan: 20 + 20 + 24 + 2 × 8 px. */
-    --about-contact-height: calc(2 * var(--line-body) + 24px + 2 * var(--grid-gap-xs));
+    --about-contact-height: calc(2 * var(--line-body) + 1.5rem + 2 * var(--grid-gap-xs));
 
     /* 16 px under kontaktraden, raden, 16 px, pilen och 16 px under texten. */
-    padding-bottom: calc(3 * var(--grid-margin) + var(--about-contact-height) + 24px);
+    padding-bottom: calc(3 * var(--grid-margin) + var(--about-contact-height) + 1.5rem);
   }
 
   .profile-page--about.profile-page--collapsible .profile-intro {
@@ -822,14 +817,14 @@
   .profile-page--contact {
     min-height: 100vh;
     min-height: 100dvh;
-    padding-bottom: calc(var(--grid-margin) + 24px + 64px);
+    padding-bottom: calc(var(--grid-margin) + 1.5rem + 4rem);
   }
 
   .profile-page--contact .contact-stack {
     position: static;
     order: 2;
     gap: var(--grid-gap-sm);
-    margin-top: 64px;
+    margin-top: 4rem;
     transform: none;
   }
 
@@ -838,19 +833,15 @@
   }
 
   /* CV är 20 px i mobilramarna, större än övriga länkar. */
-  .profile-page .contact-details__social .text-title {
+  .contact-details__social .text-title {
     font-size: 1.25rem;
-  }
-
-  .profile-page--about .contact-details__cv {
-    display: block;
   }
 
   /* Namn och bild ligger 5 px till vänster om mitten i mobilramen. */
   .profile-page--contact .profile-hero__first-name,
   .profile-page--contact .profile-hero__last-name,
   .profile-page--contact .profile-hero__media {
-    left: -5px;
+    left: -0.3125rem;
   }
 
   .profile-page--contact .profile-hero__first-name,

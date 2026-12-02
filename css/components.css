@@ -77,9 +77,9 @@
   flex-direction: column;
   justify-content: center;
   /* Texten är 370 px bred i Figma, plus 32 px avstånd till bilden. */
-  width: min(402px, calc(100cqw - var(--case-card-hover-width) - 16px));
+  width: min(25.125rem, calc(100cqw - var(--case-card-hover-width) - 1rem));
   height: var(--card-image-height);
-  padding-left: 32px;
+  padding-left: 2rem;
   opacity: var(--card-text-opacity);
   pointer-events: var(--card-text-events);
   transition:
@@ -88,7 +88,7 @@
 }
 
 .case-card__description {
-  margin-top: 12px;
+  margin-top: 0.75rem;
 }
 
 /* View project är 16 px i hover-kortet i Figma, mindre än övriga länkar på desktop. */
@@ -96,7 +96,7 @@
   display: block;
   font-size: var(--text-body);
   width: fit-content;
-  margin-top: 32px;
+  margin-top: 2rem;
   text-decoration: underline;
   text-decoration-thickness: from-font;
   text-underline-offset: var(--underline-offset);
@@ -194,7 +194,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--grid-gap-xs);
-    margin-top: 64px;
+    margin-top: 4rem;
   }
 
   .site-header--open .site-nav__links .link {

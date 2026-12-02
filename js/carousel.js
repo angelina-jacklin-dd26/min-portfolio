@@ -9,6 +9,8 @@ if (carousel) {
     const secondCard = carousel.querySelectorAll(".case-card")[1];
     carousel.scrollTop = secondCard ? secondCard.offsetTop - 5.5 : 0;
   } else {
-    carousel.scrollTop = Number(carousel.dataset.startScroll) || 0;
+    // Startpositionen är mätt vid 1440 px och växer med sidan över det.
+    const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+    carousel.scrollTop = (Number(carousel.dataset.startScroll) || 0) * scale;
   }
 }

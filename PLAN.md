@@ -9,6 +9,7 @@ Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/
 | --- | --- |
 | Sidor | Cases (`index.html`), About (`about.html`), Contact (`contact.html`) och projektsidor i `projects/` |
 | Startsida | Figmas startsida byggs inte. Cases är start och loggan länkar dit |
+| Stora skärmar | Över 1440 px växer hela sidan i samma proportion som desktopramen. Alla mått är i rem och grundstorleken är `100vw / 90`, alltså 16 px vid 1440 px |
 | Mobil | Under 768 px. Mobilmeny i helskärm, Cases utan rubrik och hover med lodrät Contact me, och About, Contact och projektsidorna i en kolumn |
 | Karusell | Vertikal scroll som tar slut vid sista bilden |
 | Hover | Bilden växer, grannarna flyttas undan och text visas bredvid bilden |
@@ -16,7 +17,7 @@ Designen i Figma är facit: [angelina-jacklin__portfolio](https://www.figma.com/
 | Innehåll | Platshållare från Figma, byts i ett eget steg |
 | Repo | Lokalt git-repo, en commit per steg. GitHub kan läggas till senare |
 | Kontaktrad | E-postadressen centreras exakt, en medveten avvikelse från Figma |
-| About | Introtext 164 px från toppen, namn och kvadratisk bild över kolumn 6–7. Kontaktraden ligger 24 px från sidans underkant, med Instagram och LinkedIn men utan CV. Sidan scrollar under 690 px höjd. På mobil står en pil längst ner, 16 px från underkanten och minst 48 px under texten. Pilen fäller ut kontaktuppgifterna med CV |
+| About | Introtext 164 px från toppen. Namn och kvadratisk bild står i mitten av sidan, minst 64 px under texten. Längst ner står en pil som fäller upp kontaktraden med LinkedIn och CV, 24 px från underkanten på desktop och 16 px på mobil, utan att något annat flyttar sig. Sidan scrollar under 690 px höjd |
 | Contact | Namn och samma bild som About, 2 px över mitten. Under bilden en centrerad stapel 32 px ner: Contact me, e-post och telefon. Ikonerna och CV ligger centrerade 24 px från underkanten. Scrollar under 620 px höjd |
 | Cases-kort | Spänner två gridkolumner från kolumn 6, alltid 4:5. Hover-bilden är 288×360 px vid 1440 px och skalar i samma proportion |
 | Projektsidor | En sida per projekt i `projects/`. Övre bilden är rummet i 16:9, halvbilderna är stubben och handen. Faktaraderna är 69 px och e-postadressen centreras exakt. Mobilen använder samma bilder som desktop |
@@ -87,6 +88,6 @@ Varje steg avslutas med en jämförelse mot Figma och en commit. Vi går vidare 
 
 - **Touch:** skärmar utan hover behöver ett eget beteende för case-texten. Bestäms i mobildesignen.
 - **Tangentbord:** hover-läget ska även visas vid fokus, så att View project-länkarna går att nå.
-- **Sociala länkar:** LinkedIn och Instagram är platshållare tills adresserna finns.
+- **Sociala länkar:** Ikonraden har LinkedIn och CV på alla sidor. LinkedIn går till profilen och CV till `assets/cv/cv-angelina-jacklin.pdf`. Båda öppnas i en ny flik.
 - **Typsnitt:** Onest laddas från Google Fonts. Överväg att lägga det lokalt i steg 10, eftersom besökares IP-adress annars skickas till Google.
 - **Kontaktuppgifter:** bekräfta att telefonnummer och e-post ska vara synliga innan sidan publiceras.

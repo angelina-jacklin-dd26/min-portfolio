@@ -27,16 +27,16 @@
   --line-body: 1.25rem;
 
   /* Understrykning: samma avstånd från texten på alla länkar, oavsett textstorlek. */
-  --underline-offset: 4px;
+  --underline-offset: 0.25rem;
 
   /* Rörelse. Sätt till 0ms för direkt byte som i Figma-prototypen. */
   --card-transition: 250ms ease;
 
   /* Grid */
   --grid-columns: 12;
-  --grid-margin: 16px;
-  --grid-gap-sm: 16px;
-  --grid-gap-xs: 8px;
+  --grid-margin: 1rem;
+  --grid-gap-sm: 1rem;
+  --grid-gap-xs: 0.5rem;
 }
 
 /* Mobil: Figmas mobilläge har mindre rubriker och länktext.
