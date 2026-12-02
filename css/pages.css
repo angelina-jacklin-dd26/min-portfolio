@@ -544,6 +544,29 @@
   height: 189.03%;
 }
 
+/* Bilderna under rummet glider upp och tonas in när man scrollar till dem.
+   Klasserna sätts av reveal.js. Rörelsen använder translate, så att den
+   breda bildens rotate ligger kvar. */
+/* Toningen tar fart direkt och planar ut mjukt, och glidningen är lite
+   längre än toningen så att bilden fortsätter landa efter att den syns. */
+.project-image.reveal {
+  opacity: 0;
+  translate: 0 2.5rem;
+  transition:
+    opacity 1100ms cubic-bezier(0.33, 1, 0.68, 1),
+    translate 1400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-image.reveal--visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Stubben kommer en aning efter handen när de står i samma rad. */
+.project-image--marble.reveal {
+  transition-delay: 150ms;
+}
+
 .project-divider {
   height: 0;
   margin: 2rem var(--grid-margin) 0;
