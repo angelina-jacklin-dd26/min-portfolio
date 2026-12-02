@@ -107,7 +107,7 @@
   }
 
   .case-card,
-  .case-card:is(:hover, :has(:focus-visible)) {
+  .case-card:is(:hover, :has(:focus-visible), .case-card--open) {
     --card-image-width: var(--case-card-width);
   }
 

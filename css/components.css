@@ -31,7 +31,9 @@
   pointer-events: none;
 }
 
-.case-card:is(:hover, :has(:focus-visible)) {
+/* case-card--open sätts av carousel.js när karusellen hoppar ett varv,
+   så att kortet under musen är öppet även efter hoppet. */
+.case-card:is(:hover, :has(:focus-visible), .case-card--open) {
   --card-image-width: var(--case-card-hover-width);
   --card-text-opacity: 1;
   --card-text-events: auto;
@@ -108,6 +110,11 @@
   position: absolute;
   inset: 0;
   content: "";
+}
+
+/* Under ett hopp i karusellen byter korten läge direkt, utan övergång. */
+.carousel--instant :is(.case-card__media, .case-card__text) {
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
